@@ -1,0 +1,271 @@
+{% comment %}
+Template: collection.liquid
+Description: Art collection display with Instagram-style grid
+{% endcomment %}
+
+<div class="template-collection">
+  <div class="page-width">
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {% comment %} Sort is hardcoded for now {% endcomment %}
+      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+
+      <div class="collection-hero-banner">
+        {%- if collection.image or section.settings.show_collection_description -%}
+          <div class="collection-hero{% if section.settings.show_collection_description and collection.description == blank %} collection-hero--no-description{% endif %}">
+            <div class="collection-hero__inner page-width">
+              {%- if collection.image -%}
+                <div class="collection-hero__image-container media">
+                  <img
+                    srcset="{%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
+                      {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
+                      {%- if collection.image.width >= 533 -%}{{ collection.image | image_url: width: 533 }} 533w,{%- endif -%}
+                      {%- if collection.image.width >= 720 -%}{{ collection.image | image_url: width: 720 }} 720w,{%- endif -%}
+                      {%- if collection.image.width >= 940 -%}{{ collection.image | image_url: width: 940 }} 940w,{%- endif -%}
+                      {%- if collection.image.width >= 1066 -%}{{ collection.image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                      {{ collection.image | image_url }} {{ collection.image.width }}w"
+                    src="{{ collection.image | image_url: width: 533 }}"
+                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                    alt="{{ collection.image.alt | escape }}"
+                    loading="lazy"
+                    width="{{ collection.image.width }}"
+                    height="{{ collection.image.height }}"
+                  >
+                </div>
+              {%- endif -%}
+              <div class="collection-hero__text-wrapper">
+                <h1 class="collection-hero__title">
+                  <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+                  {{- collection.title | escape -}}
+                </h1>
+
+                {%- if section.settings.show_collection_description and collection.description != blank -%}
+                  <div class="collection-hero__description rte">{{ collection.description }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="section-{{ section.id }}-padding">
+        {% comment %} Sort and product count {% endcomment %}
+        <div class="collection-product-count light" role="status">
+          {%- if collection.results_count -%}
+            {{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count }}
+          {%- elsif collection.products_count == collection.all_products_count -%}
+            {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+          {%- else -%}
+            {{ 'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count }}
+          {%- endif -%}
+        </div>
+
+        {%- if collection.products.size == 0 -%}
+          <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay gradient"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'sections.collection_template.empty' | t }}<br>
+                {{ 'sections.collection_template.use_fewer_filters_html' | t: link: collection.url, class: "underlined-link link" }}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <!-- Instagram-Style Art Gallery -->
+          <div class="instagram-gallery artist-gallery" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay gradient"></div>
+            <div class="gallery-grid">
+              {%- for product in collection.products -%}
+                <div class="gallery-item product-item" data-product-id="{{ product.id }}">
+                  <div class="gallery-image-container">
+                    {%- if product.featured_media -%}
+                      <img 
+                        src="{{ product.featured_media | image_url: width: 500 }}" 
+                        alt="{{ product.featured_media.alt | escape | default: product.title }}"
+                        loading="lazy"
+                        class="gallery-image"
+                        width="500"
+                        height="500"
+                      >
+                    {%- else -%}
+                      <div class="gallery-image placeholder-image">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </div>
+                    {%- endif -%}
+                    
+                    <div class="gallery-overlay">
+                      <div class="overlay-content">
+                        <h3 class="gallery-title">{{ product.title }}</h3>
+                        <p class="gallery-price">{{ product.price | money }}</p>
+                        
+                        <div class="gallery-actions">
+                          <a href="{{ product.url }}" class="view-product-btn">
+                            {{ 'products.product.view_product' | t }}
+                          </a>
+                          
+                          <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="quick-add-form">
+                            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                            <button type="submit" name="add" class="quick-add-btn{% if product.selected_or_first_available_variant.available == false %} disabled{% endif %}" 
+                              {% if product.selected_or_first_available_variant.available == false %}aria-disabled="true"{% endif %}>
+                              <span>
+                                {%- if product.selected_or_first_available_variant.available -%}
+                                  {{ 'products.product.add_to_cart' | t }}
+                                {%- else -%}
+                                  {{ 'products.product.sold_out' | t }}
+                                {%- endif -%}
+                              </span>
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Instagram-style engagement metrics -->
+                  <div class="gallery-meta">
+                    <div class="artist-info">
+                      <img src="{{ 'artist-avatar.jpg' | asset_img_url: '40x40' }}" alt="Elijah Snoz" class="artist-avatar">
+                      <span class="artist-name">snoz_artist</span>
+                    </div>
+                    
+                    <div class="engagement">
+                      <span class="likes">♥ {{ product.metafields.custom.likes | default: 47 }}</span>
+                      <span class="comments">💬 {{ product.metafields.custom.comments | default: 3 }}</span>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate, anchor: '' %}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+
+<script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.show_collection_description.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
+      "info": "t:sections.main-collection-product-grid.settings.filter_type.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

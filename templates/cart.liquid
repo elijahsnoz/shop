@@ -1,0 +1,336 @@
+{% comment %}
+Template: cart.liquid
+Description: Shopping cart page
+{% endcomment %}
+
+<div class="cart-template">
+  <div class="container">
+    <div class="cart-header">
+      <h1 class="cart-title">{{ 'sections.cart.title' | t }}</h1>
+    </div>
+
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-form">
+      <div class="cart-content">
+        {%- if cart == empty -%}
+          <div class="cart-empty">
+            <div class="cart-empty-content">
+              <h2>{{ 'sections.cart.empty' | t }}</h2>
+              <p>{{ 'general.continue_shopping' | t }}</p>
+              <a href="{{ routes.collections_url }}" class="btn btn--primary">
+                {{ 'general.continue_shopping' | t }}
+              </a>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="cart-items">
+            {%- for item in cart.items -%}
+              <div class="cart-item" data-cart-item data-cart-item-key="{{ item.key }}">
+                <div class="cart-item-image">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 150 }}" 
+                         alt="{{ item.image.alt | escape | default: item.product.title }}"
+                         loading="lazy"
+                         width="150"
+                         height="150">
+                  {%- endif -%}
+                </div>
+                
+                <div class="cart-item-details">
+                  <h3 class="cart-item-name">
+                    <a href="{{ item.product.url }}">{{ item.product.title | escape }}</a>
+                  </h3>
+                  
+                  {%- if item.product.has_only_default_variant == false -%}
+                    <div class="cart-item-variant">
+                      {%- for option in item.options_with_values -%}
+                        <span>{{ option.name }}: {{ option.value }}</span>
+                        {%- unless forloop.last -%}, {%- endunless -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                  
+                  <div class="cart-item-price">
+                    <span class="price">{{ item.final_price | money }}</span>
+                    {%- if item.original_price != item.final_price -%}
+                      <span class="price price--original">{{ item.original_price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+                
+                <div class="cart-item-quantity">
+                  <label for="quantity-{{ item.index | plus: 1 }}" class="visually-hidden">
+                    {{ 'products.product.quantity.label' | t }}
+                  </label>
+                  <quantity-input class="quantity">
+                    <button class="quantity__button" name="minus" type="button">
+                      <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 10 2">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M.5 1C.5.7.7.5 1 .5h8a.5.5 0 110 1H1A.5.5 0 01.5 1z" fill="currentColor">
+                      </svg>
+                    </button>
+                    <input class="quantity__input"
+                           type="number"
+                           name="updates[]"
+                           value="{{ item.quantity }}"
+                           min="0"
+                           aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                           id="quantity-{{ item.index | plus: 1 }}"
+                           data-index="{{ item.index | plus: 1 }}">
+                    <button class="quantity__button" name="plus" type="button">
+                      <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 10 10">
+                        <path d="M6 4h3a1 1 0 0 1 0 2H6v3a1 1 0 0 1-2 0V6H1a1 1 0 0 1 0-2h3V1a1 1 0 0 1 2 0v3z" fill="currentColor">
+                      </svg>
+                    </button>
+                  </quantity-input>
+                </div>
+                
+                <div class="cart-item-total">
+                  <span class="price">{{ item.final_line_price | money }}</span>
+                </div>
+                
+                <div class="cart-item-remove">
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" 
+                     class="remove-item" 
+                     aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                      <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+          
+          <div class="cart-summary">
+            <div class="cart-subtotal">
+              <div class="cart-subtotal-line">
+                <span>{{ 'sections.cart.subtotal' | t }}</span>
+                <span class="price">{{ cart.total_price | money }}</span>
+              </div>
+              
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                <div class="cart-discounts">
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <div class="cart-discount">
+                      <span>{{ discount.title }}</span>
+                      <span class="price">-{{ discount.total_allocated_amount | money }}</span>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              
+              <p class="cart-taxes-shipping">
+                {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                  {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                {%- elsif cart.taxes_included -%}
+                  {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+                {%- elsif shop.shipping_policy.body != blank -%}
+                  {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                {%- else -%}
+                  {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+                {%- endif -%}
+              </p>
+            </div>
+            
+            <div class="cart-actions">
+              <button type="submit" name="update" class="btn btn--secondary cart-update">
+                {{ 'sections.cart.update' | t }}
+              </button>
+              <button type="submit" name="add" value="" formaction="{{ routes.cart_url }}" class="btn btn--primary cart-checkout">
+                {{ 'sections.cart.checkout' | t }}
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </form>
+  </div>
+</div>
+
+{% stylesheet %}
+.cart-template {
+  padding: 4rem 0;
+  min-height: 60vh;
+}
+
+.cart-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.cart-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin: 0;
+  background: var(--artist-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.cart-empty-content h2 {
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.cart-empty-content p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.cart-items {
+  margin-bottom: 3rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+  border-color: var(--light-green);
+  box-shadow: 0 4px 15px rgba(0, 200, 81, 0.1);
+}
+
+@media (max-width: 767px) {
+  .cart-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.cart-item-image img {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cart-item-name a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.cart-item-name a:hover {
+  color: var(--primary-color);
+}
+
+.cart-item-variant {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.cart-item-price .price {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.cart-item-price .price--original {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  margin-left: 0.5rem;
+}
+
+.cart-item-total .price {
+  font-weight: 700;
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+.remove-item {
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.remove-item:hover {
+  color: #e74c3c;
+}
+
+.cart-summary {
+  background: rgba(248, 255, 249, 0.8);
+  padding: 2rem;
+  border-radius: 15px;
+  border: 2px solid var(--light-green);
+}
+
+.cart-subtotal-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--light-green);
+}
+
+.cart-subtotal-line .price {
+  color: var(--primary-color);
+  font-size: 1.3rem;
+}
+
+.cart-taxes-shipping {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+@media (min-width: 568px) {
+  .cart-actions {
+    flex-direction: row;
+  }
+}
+
+.quantity {
+  display: flex;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.quantity__button {
+  background: var(--light-green);
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.quantity__button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.quantity__input {
+  border: none;
+  padding: 0.5rem;
+  width: 60px;
+  text-align: center;
+  background: white;
+}
+{% endstylesheet %}

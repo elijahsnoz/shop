@@ -1,0 +1,110 @@
+{% comment %}
+Template: page.liquid
+Description: Default page template for static content
+{% endcomment %}
+
+<div class="page-wrapper">
+  <div class="container">
+    <article class="page" itemscope itemtype="http://schema.org/Article">
+      {%- if page.title != blank -%}
+        <header class="page-header">
+          <h1 class="page-title" itemprop="headline">{{ page.title | escape }}</h1>
+        </header>
+      {%- endif -%}
+
+      {%- if page.content != blank -%}
+        <div class="page-content rte" itemprop="articleBody">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+    </article>
+  </div>
+</div>
+
+{% stylesheet %}
+.page-wrapper {
+  padding: 4rem 0;
+  min-height: 60vh;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--light-green);
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin: 0;
+  background: var(--artist-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-content {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: var(--secondary-color);
+}
+
+.page-content h2 {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-content h3 {
+  color: var(--secondary-color);
+  font-weight: 500;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.page-content p {
+  margin-bottom: 1.5rem;
+}
+
+.page-content a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-decoration-color: var(--light-green);
+  transition: all 0.3s ease;
+}
+
+.page-content a:hover {
+  color: var(--secondary-color);
+  text-decoration-color: var(--primary-color);
+}
+
+.page-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2rem 0;
+  box-shadow: 0 8px 25px rgba(0, 200, 81, 0.15);
+}
+
+.page-content blockquote {
+  border-left: 4px solid var(--primary-color);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.page-content ul,
+.page-content ol {
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-content li {
+  margin-bottom: 0.5rem;
+}
+{% endstylesheet %}

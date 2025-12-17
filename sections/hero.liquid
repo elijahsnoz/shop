@@ -1,0 +1,259 @@
+{% comment %}
+Section: hero.liquid
+Description: SNOZ hero section with artist introduction
+{% endcomment %}
+
+<section class="hero" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ section.settings.title | default: 'Elijah Snoz' }}</h1>
+      <p class="hero-subtitle">{{ section.settings.subtitle | default: 'Contemporary Visual Artist' }}</p>
+      <p class="hero-description">{{ section.settings.description | default: 'Creating bold, original artworks that challenge perceptions and inspire new perspectives. Explore my collection of paintings, prints, and creative expressions.' }}</p>
+      
+      <div class="hero-buttons">
+        {%- if section.settings.button_1_text != blank -%}
+          <a href="{{ section.settings.button_1_url }}" class="btn btn--primary">
+            {{ section.settings.button_1_text }}
+          </a>
+        {%- endif -%}
+        
+        {%- if section.settings.button_2_text != blank -%}
+          <a href="{{ section.settings.button_2_url }}" class="btn btn--secondary">
+            {{ section.settings.button_2_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+    
+    {%- if section.settings.hero_image -%}
+      <div class="hero-image">
+        <img src="{{ section.settings.hero_image | image_url: width: 800 }}"
+             alt="{{ section.settings.hero_image.alt | escape | default: section.settings.title }}"
+             loading="lazy"
+             width="{{ section.settings.hero_image.width }}"
+             height="{{ section.settings.hero_image.height }}">
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.hero {
+  background: var(--bg-gradient);
+  padding: 8rem 0 6rem;
+  color: white;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0, 200, 81, 0.1), rgba(168, 230, 207, 0.1));
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .hero .container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-content {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    text-align: left;
+  }
+}
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(45deg, white, var(--light-green));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--light-green);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 768px) {
+  .hero-description {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero-buttons {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.hero-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 1rem;
+  min-width: 160px;
+  text-align: center;
+}
+
+.btn--primary {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3);
+}
+
+.btn--primary:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 200, 81, 0.4);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid var(--light-green);
+}
+
+.btn--secondary:hover {
+  background: var(--light-green);
+  color: var(--secondary-color);
+  border-color: var(--light-green);
+  transform: translateY(-2px);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Elijah Snoz"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Contemporary Visual Artist"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Creating bold, original artworks that challenge perceptions and inspire new perspectives. Explore my collection of paintings, prints, and creative expressions."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "First button text",
+      "default": "View Art Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_1_url",
+      "label": "First button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Second button text",
+      "default": "About the Artist"
+    },
+    {
+      "type": "url",
+      "id": "button_2_url",
+      "label": "Second button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}
