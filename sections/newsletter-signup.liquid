@@ -1,0 +1,162 @@
+{% comment %}
+Section: newsletter-signup
+Description: Newsletter subscription section
+{% endcomment %}
+
+<section class="newsletter-signup" id="newsletter">
+  <div class="container">
+    <div class="newsletter-signup__content">
+      <div class="newsletter-signup__text">
+        <h2 class="newsletter-signup__title">Stay Connected</h2>
+        <p class="newsletter-signup__description">
+          Be the first to know about new artwork, exhibitions, and exclusive offers. 
+          Join our community of art enthusiasts.
+        </p>
+      </div>
+      
+      <div class="newsletter-signup__form">
+        {% form 'customer', class: 'newsletter-form' %}
+          {% if form.posted_successfully? %}
+            <div class="form-success">
+              <p>Thanks for subscribing! Check your email for confirmation.</p>
+            </div>
+          {% else %}
+            <div class="form-fields">
+              <div class="field">
+                <input 
+                  type="email" 
+                  name="contact[email]" 
+                  placeholder="Enter your email address"
+                  class="field__input"
+                  required
+                  aria-label="Email address">
+              </div>
+              <button type="submit" class="btn btn--primary">
+                Subscribe
+              </button>
+            </div>
+            
+            {% if form.errors %}
+              <div class="form-errors">
+                {% for error in form.errors %}
+                  <p class="form-error">{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
+          
+          <input type="hidden" name="contact[tags]" value="newsletter">
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .newsletter-signup {
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+  }
+
+  .newsletter-signup__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .newsletter-signup__title {
+    font-size: var(--font-size-xxl);
+    margin-bottom: var(--spacing-md);
+    color: white;
+  }
+
+  .newsletter-signup__description {
+    font-size: var(--font-size-large);
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .newsletter-form {
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    backdrop-filter: blur(10px);
+  }
+
+  .form-fields {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .field {
+    flex: 1;
+  }
+
+  .field__input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+  }
+
+  .field__input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: white;
+  }
+
+  .btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn--primary {
+    background: white;
+    color: var(--primary-color);
+  }
+
+  .btn--primary:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+  }
+
+  .form-success {
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    text-align: center;
+  }
+
+  .form-errors {
+    margin-top: var(--spacing-sm);
+  }
+
+  .form-error {
+    color: #ff6b6b;
+    font-size: var(--font-size-small);
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-signup__content {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .form-fields {
+      flex-direction: column;
+    }
+  }
+</style>

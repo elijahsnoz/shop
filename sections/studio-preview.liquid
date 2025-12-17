@@ -1,0 +1,137 @@
+{% comment %}
+Section: studio-preview
+Description: Preview of studio work and process
+{% endcomment %}
+
+<section class="studio-preview" id="studio-preview">
+  <div class="container">
+    <div class="studio-preview__header">
+      <h2 class="studio-preview__title">Inside the Studio</h2>
+      <p class="studio-preview__subtitle">Discover the creative process behind each masterpiece</p>
+    </div>
+    
+    <div class="studio-gallery">
+      {% assign studio_images = "studio1.jpg,studio2.jpg,studio3.jpg,studio4.jpg" | split: ',' %}
+      
+      <div class="studio-gallery__grid">
+        {% for image_name in studio_images %}
+          <div class="studio-gallery__item">
+            {% assign studio_img = 'assets/images/studio & blogs/' | append: image_name %}
+            {% if images[studio_img] %}
+              <img src="{{ studio_img | asset_url }}" 
+                   alt="Studio work process" 
+                   loading="lazy">
+            {% else %}
+              <div class="studio-placeholder">
+                <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+                  <rect width="300" height="300" fill="#a8e6cf" opacity="0.3"/>
+                  <circle cx="150" cy="150" r="40" fill="var(--primary-color)" opacity="0.7"/>
+                  <text x="150" y="200" text-anchor="middle" fill="var(--text-primary)" font-size="14">Studio</text>
+                </svg>
+              </div>
+            {% endif %}
+            <div class="studio-gallery__overlay">
+              <h3>Creative Process</h3>
+              <p>Behind the scenes</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="studio-preview__cta">
+      <a href="{{ pages.studio.url | default: '/pages/studio' }}" class="btn btn--outline">Visit Studio</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio-preview {
+    padding: var(--spacing-xl) 0;
+    background: var(--background-white);
+  }
+
+  .studio-preview__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .studio-preview__title {
+    font-size: var(--font-size-xxl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .studio-preview__subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-large);
+  }
+
+  .studio-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .studio-gallery__item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background: var(--background-white);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+  }
+
+  .studio-gallery__item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 200, 81, 0.15);
+  }
+
+  .studio-gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .studio-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  }
+
+  .studio-gallery__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    padding: var(--spacing-md);
+    transform: translateY(100%);
+    transition: var(--transition);
+  }
+
+  .studio-gallery__item:hover .studio-gallery__overlay {
+    transform: translateY(0);
+  }
+
+  .studio-gallery__overlay h3 {
+    font-size: var(--font-size-large);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .studio-preview__cta {
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .studio-gallery__grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+</style>

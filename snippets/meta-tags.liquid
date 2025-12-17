@@ -1,0 +1,94 @@
+{% comment %}
+Snippet: meta-tags
+Description: SEO meta tags for SNOZ theme
+{% endcomment %}
+
+{%- capture seo_title -%}
+  {%- if request.page_type == 'search' and search.terms != blank -%}
+    {{ search.terms | escape }} - {{ shop.name }}
+  {%- elsif request.page_type == 'collection' and collection.handle -%}
+    {{ collection.title | escape }} - {{ shop.name }}
+  {%- elsif request.page_type == 'product' -%}
+    {{ product.title | escape }} - {{ shop.name }}
+  {%- else -%}
+    {{ page_title }}
+  {%- endif -%}
+{%- endcapture -%}
+
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:type" content="website">
+
+{%- if request.page_type == 'product' -%}
+  <meta property="og:type" content="product">
+  {%- if product.featured_image -%}
+    <meta property="og:image" content="http:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+  {%- endif -%}
+  <meta property="product:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+{%- elsif request.page_type == 'collection' -%}
+  {%- if collection.image -%}
+    <meta property="og:image" content="http:{{ collection.image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ collection.image | image_url: width: 1200 }}">
+  {%- endif -%}
+{%- endif -%}
+
+{%- if page_description -%}
+  <meta property="og:description" content="{{ page_description | escape }}">
+{%- endif -%}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title }}">
+{%- if page_description -%}
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+{%- endif -%}
+
+{%- if request.page_type == 'product' and product.featured_image -%}
+  <meta name="twitter:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+{%- elsif request.page_type == 'collection' and collection.image -%}
+  <meta name="twitter:image" content="https:{{ collection.image | image_url: width: 1200 }}">
+{%- elsif settings.social_twitter_image -%}
+  <meta name="twitter:image" content="https:{{ settings.social_twitter_image | image_url: width: 1200 }}">
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "http://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if product.featured_image -%}
+      "image": [
+        {{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}
+      ],
+    {%- endif -%}
+    "description": {{ product.description | strip_html | json }},
+    {%- if product.selected_or_first_available_variant.sku != blank -%}
+      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    {%- endif -%}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ shop.name | json }}
+    },
+    "offers": [
+      {%- for variant in product.variants -%}
+        {
+          "@type" : "Offer",
+          {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+          {%- endif -%}
+          "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price" : {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency" : {{ cart.currency.iso_code | json }},
+          "url" : {{ request.origin | append: variant.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
