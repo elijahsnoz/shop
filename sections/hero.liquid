@@ -6,22 +6,17 @@ Description: SNOZ hero section with artist introduction
 <section class="hero" data-section-id="{{ section.id }}">
   <div class="container">
     <div class="hero-content">
-      <h1 class="hero-title">{{ section.settings.title | default: 'Elijah Snoz' }}</h1>
+      <h1 class="hero-title">{{ section.settings.title | default: 'SNOZ' }}</h1>
       <p class="hero-subtitle">{{ section.settings.subtitle | default: 'Contemporary Visual Artist' }}</p>
       <p class="hero-description">{{ section.settings.description | default: 'Creating bold, original artworks that challenge perceptions and inspire new perspectives. Explore my collection of paintings, prints, and creative expressions.' }}</p>
       
       <div class="hero-buttons">
-        {%- if section.settings.button_1_text != blank -%}
-          <a href="{{ section.settings.button_1_url }}" class="btn btn--primary">
-            {{ section.settings.button_1_text }}
-          </a>
-        {%- endif -%}
-        
-        {%- if section.settings.button_2_text != blank -%}
-          <a href="{{ section.settings.button_2_url }}" class="btn btn--secondary">
-            {{ section.settings.button_2_text }}
-          </a>
-        {%- endif -%}
+        <a href="{{ collections.all.url | default: '/collections' }}" class="btn btn--primary">
+          {{ section.settings.button_1_text | default: 'Explore Artwork' }}
+        </a>
+        <a href="{{ pages.about.url | default: '/pages/about' }}" class="btn btn--secondary">
+          {{ section.settings.button_2_text | default: 'About Artist' }}
+        </a>
       </div>
     </div>
     
