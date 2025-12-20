@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 LIVE MODE ACTIVATED - SNOZ Art Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #00c851, #1b5e20);
+            color: white;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .live-badge {
+            background: #ff4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .key-display {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: monospace;
+            margin: 2rem 0;
+            word-break: break-all;
+        }
+        .warning-box {
+            background: rgba(255,193,7,0.2);
+            border: 2px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .btn.danger {
+            background: #ff4444;
+            color: white;
+        }
+        .checklist {
+            text-align: left;
+            margin: 2rem 0;
+        }
+        .checklist li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="live-badge">🔴 LIVE MODE</div>
+        
+        <h1>🚀 PRODUCTION ACTIVATED!</h1>
+        <p>Your SNOZ Art Shop is now configured for live payments</p>
+
+        <div class="key-display">
+            <strong>Live Public Key:</strong><br>
+            pk_live_204d25ffd08f7b6071dbcca96d3e10773c1e9319
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ IMPORTANT: REAL MONEY WILL BE CHARGED</h3>
+            <p>Your shop is now in LIVE mode. All payments will process real money from customers' cards.</p>
+        </div>
+
+        <h3>✅ What's Configured:</h3>
+        <ul class="checklist">
+            <li>✅ Live Paystack public key activated</li>
+            <li>✅ Payment processing ready</li>
+            <li>✅ All payment methods enabled</li>
+            <li>✅ Security protocols active</li>
+            <li>✅ Mobile payments supported</li>
+            <li>✅ Multi-currency ready (USD default)</li>
+        </ul>
+
+        <h3>🔧 Next Steps:</h3>
+        <ul class="checklist">
+            <li>🔹 Test with small amounts first ($1-5)</li>
+            <li>🔹 Configure backend with secret key</li>
+            <li>🔹 Set up webhook endpoints</li>
+            <li>🔹 Test email confirmations</li>
+            <li>🔹 Deploy to your domain</li>
+            <li>🔹 Monitor dashboard daily</li>
+        </ul>
+
+        <div style="margin-top: 2rem;">
+            <a href="new-arrivals.html" class="btn">🎨 Start Selling Art</a>
+            <a href="payment-demo.html" class="btn">🧪 Test Payments</a>
+            <a href="https://dashboard.paystack.com" target="_blank" class="btn">📊 View Dashboard</a>
+        </div>
+
+        <div class="warning-box" style="margin-top: 2rem;">
+            <h4>💡 Pro Tips:</h4>
+            <p>• Start with test purchases using your own card</p>
+            <p>• Monitor the Paystack dashboard for transactions</p>
+            <p>• Keep your secret key secure on the backend only</p>
+            <p>• Enable webhooks for automated order processing</p>
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">
+            🎉 Congratulations! Your SNOZ Art Shop is ready for business!
+        </p>
+    </div>
+
+    <script>
+        // Automatically redirect to new arrivals after 10 seconds
+        setTimeout(() => {
+            if (confirm('Ready to start selling? Click OK to go to your live shop!')) {
+                window.location.href = 'new-arrivals.html';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

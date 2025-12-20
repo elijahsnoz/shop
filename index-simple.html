@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNOZ | Contemporary Art Online Store</title>
+    <meta name="description" content="Discover contemporary art by Elijah Snoz. Original paintings, limited prints, and exclusive artwork available online. Visit snoz.store for premium art collection.">
+    <meta name="keywords" content="contemporary art, original paintings, art prints, modern art, artist Elijah Snoz, online art gallery, snoz.store">
+    
+    <!-- Cache Control for Browser Updates -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://snoz.store/">
+    <meta property="og:title" content="SNOZ | Contemporary Art Online Store">
+    <meta property="og:description" content="Discover contemporary art by Elijah Snoz. Original paintings, limited prints, and exclusive artwork.">
+    <meta property="og:image" content="https://snoz.store/assets/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://snoz.store/">
+    <meta property="twitter:title" content="SNOZ | Contemporary Art Online Store">
+    <meta property="twitter:description" content="Discover contemporary art by Elijah Snoz. Original paintings, limited prints, and exclusive artwork.">
+    <meta property="twitter:image" content="https://snoz.store/assets/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    
+    <!-- Stylesheets with cache busting -->
+    <link rel="stylesheet" href="css/simple-shop.css?v=2024121801">
+</head>
+<body>
+    <!-- Header - Simple Off-White Inspired -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#home" class="logo-link">
+                    <img src="assets/images/snozlogo.png" alt="SNOZ Logo" class="logo-image">
+                    <span class="logo-text">SNOZ</span>
+                </a>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index-simple.html" class="nav-link active">Home</a></li>
+                    <li><a href="#shop" class="nav-link">Shop</a></li>
+                    <li><a href="new-arrivals-simple.html" class="nav-link">New Arrivals</a></li>
+                    <li><a href="auctions-simple.html" class="nav-link">Auctions</a></li>
+                    <li><a href="#blog" class="nav-link">Studio</a></li>
+                    <li><a href="about-simple.html" class="nav-link">About</a></li>
+                    <li><a href="contact-simple.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="search-btn" onclick="toggleSearch()">Search</button>
+                <a href="#wishlist" class="action-link">Wishlist</a>
+                <a href="cart-simple.html" class="cart-link">
+                    Cart (<span class="cart-count">0</span>)
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <div class="search-bar">
+                <input type="text" placeholder="Search artwork, prints..." id="searchInput">
+                <button class="close-search" onclick="toggleSearch()">×</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Clean & Simple -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">SNOZ</h1>
+                <p class="hero-subtitle">Contemporary Art Online Store</p>
+                <p class="hero-description">Original artworks and limited edition prints by contemporary artist Elijah Snoz.</p>
+                <div class="hero-actions">
+                    <a href="#shop" class="btn-primary">Shop Art</a>
+                    <a href="#blog" class="btn-secondary">Studio Moments</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/studio & blogs/Art1.jpg" alt="Featured Artwork" class="featured-art">
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Available Artwork - Featured -->
+    <section class="featured-artwork" id="shop">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Currently Available</h2>
+                <p class="section-subtitle">Original artwork for sale</p>
+            </div>
+            
+            <!-- Single Artwork for Sale -->
+            <div class="artwork-showcase">
+                <div class="artwork-image">
+                    <img src="assets/images/studio & blogs/Art5.png" alt="Original Artwork" class="main-artwork">
+                    <div class="artwork-badges">
+                        <span class="badge original">Original</span>
+                        <span class="badge available">Available</span>
+                    </div>
+                </div>
+                
+                <div class="artwork-details">
+                    <h3 class="artwork-title">Abstract Expression #5</h3>
+                    <p class="artwork-medium">Acrylic on Canvas</p>
+                    <p class="artwork-size">24" x 36" (61cm x 91cm)</p>
+                    <p class="artwork-description">
+                        A powerful contemporary piece exploring the intersection of urban energy and emotional depth. 
+                        Bold brushstrokes and dynamic color interplay create a striking composition that commands attention.
+                    </p>
+                    
+                    <div class="artwork-pricing">
+                        <span class="price">$1,800</span>
+                        <span class="price-note">Free shipping worldwide</span>
+                    </div>
+                    
+                    <div class="artwork-actions">
+                        <button class="btn-buy" onclick="addToCart(1)">Add to Cart</button>
+                        <button class="btn-wishlist" onclick="addToWishlist(1)">♡ Wishlist</button>
+                    </div>
+                    
+                    <div class="artwork-info">
+                        <details class="artwork-details-toggle">
+                            <summary>Artwork Details</summary>
+                            <div class="details-content">
+                                <p><strong>Year:</strong> 2024</p>
+                                <p><strong>Medium:</strong> Acrylic paint on stretched canvas</p>
+                                <p><strong>Signature:</strong> Signed on back</p>
+                                <p><strong>Condition:</strong> Excellent, ready to hang</p>
+                                <p><strong>Authenticity:</strong> Certificate included</p>
+                            </div>
+                        </details>
+                        
+                        <details class="shipping-details-toggle">
+                            <summary>Shipping & Returns</summary>
+                            <div class="details-content">
+                                <p><strong>Shipping:</strong> Free worldwide shipping, 5-10 business days</p>
+                                <p><strong>Packaging:</strong> Professional art packaging with insurance</p>
+                                <p><strong>Returns:</strong> 30-day return policy for authenticity issues</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Moments / Blog Preview -->
+    <section class="studio-section" id="blog">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Studio Moments</h2>
+                <p class="section-subtitle">Behind the scenes with Elijah Snoz</p>
+            </div>
+            
+            <div class="studio-grid">
+                <!-- Studio Moment 1 -->
+                <article class="studio-card">
+                    <div class="studio-image">
+                        <img src="assets/images/studio & blogs/IMG_0480.jpg" alt="Studio Moment" class="studio-photo">
+                    </div>
+                    <div class="studio-content">
+                        <h3 class="studio-title">Creating Abstract Expression #5</h3>
+                        <p class="studio-date">December 2024</p>
+                        <p class="studio-excerpt">
+                            A glimpse into the creative process behind the latest piece. The energy and emotion 
+                            poured into every brushstroke, capturing the essence of contemporary urban life.
+                        </p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </article>
+                
+                <!-- Studio Moment 2 -->
+                <article class="studio-card">
+                    <div class="studio-image">
+                        <img src="assets/images/studio & blogs/IMG_0485.jpg" alt="Studio Setup" class="studio-photo">
+                    </div>
+                    <div class="studio-content">
+                        <h3 class="studio-title">Studio Setup & Inspiration</h3>
+                        <p class="studio-date">November 2024</p>
+                        <p class="studio-excerpt">
+                            A look at the workspace where creativity comes to life. The organized chaos 
+                            that fuels artistic expression and innovation.
+                        </p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Simplified -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About the Artist</h2>
+                    <p class="about-description">
+                        Elijah Snoz is a contemporary visual artist creating bold, original artworks that 
+                        challenge perceptions and inspire new perspectives. Based in the creative heart of 
+                        the contemporary art scene, Elijah has been developing a unique artistic voice 
+                        through mixed media, abstract expressionism, and urban contemporary works.
+                    </p>
+                    <p class="about-description">
+                        Each piece tells a story of modern life, emotional depth, and artistic exploration, 
+                        making them perfect additions to contemporary art collections.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="assets/images/studio & blogs/IMG_0500.jpg" alt="Elijah Snoz" class="artist-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">SNOZ</h3>
+                    <p class="footer-text">Contemporary art online</p>
+                    <p class="footer-contact">
+                        <a href="mailto:elijahsnoz@gmail.com">elijahsnoz@gmail.com</a><br>
+                        <a href="tel:+2347068036606">+234 706 803 6606</a>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#shop" class="footer-link">Original Art</a></li>
+                        <li><a href="#" class="footer-link">Prints</a></li>
+                        <li><a href="#" class="footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about" class="footer-link">About</a></li>
+                        <li><a href="#blog" class="footer-link">Studio</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SNOZ | snoz.store | All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="mailto:elijahsnoz@gmail.com" class="social-link">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/simple-shop.js?v=2024121801"></script>
+</body>
+</html>

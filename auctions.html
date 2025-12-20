@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNOZ Art Auctions | Contemporary Art Bidding</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Bid on exclusive contemporary artworks by Elijah Snoz. Live art auctions featuring original paintings, limited editions, and masterpieces.">
+    <meta name="keywords" content="art auction, contemporary art, Elijah Snoz, original paintings, art bidding, limited edition art">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/auctions.css">
+    
+    <!-- Future Shopify Integration: These will become Liquid includes -->
+    <link rel="icon" href="assets/images/snozlogo.png" type="image/png">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="SNOZ Art Auctions - Contemporary Art Bidding">
+    <meta property="og:description" content="Exclusive contemporary artworks by Elijah Snoz available at auction">
+    <meta property="og:image" content="assets/images/snozlogo.png">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <!-- Header - Future: Convert to Liquid snippet -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="assets/images/snozlogo.png" alt="SNOZ Art">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#shop">Shop</a></li>
+                <li><a href="auctions.html" class="active">Auctions</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#blog">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="auction-container">
+        <!-- Auction Header -->
+        <section class="auction-header">
+            <h1 class="auction-title">SNOZ Art Auctions</h1>
+            <p class="auction-subtitle">Exclusive contemporary artworks available for bidding</p>
+            
+            <!-- Legal Disclaimer - Required for auction functionality -->
+            <div class="auction-disclaimer">
+                <p><strong>Important:</strong> Bids are binding commitments. All sales are final. This is not an investment product. Please read our <a href="#terms" style="color: var(--snoz-primary);">auction terms</a> before bidding.</p>
+            </div>
+        </section>
+
+        <!-- Auction Filters - Future Enhancement -->
+        <section class="auction-filters" style="margin-bottom: 2rem;">
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="filter-btn active" onclick="filterAuctions('all')" style="padding: 0.5rem 1rem; border: 2px solid var(--snoz-primary); background: var(--snoz-primary); color: white; border-radius: 25px; cursor: pointer;">All Auctions</button>
+                <button class="filter-btn" onclick="filterAuctions('live')" style="padding: 0.5rem 1rem; border: 2px solid var(--auction-live); background: transparent; color: var(--auction-live); border-radius: 25px; cursor: pointer;">Live</button>
+                <button class="filter-btn" onclick="filterAuctions('upcoming')" style="padding: 0.5rem 1rem; border: 2px solid var(--auction-upcoming); background: transparent; color: var(--auction-upcoming); border-radius: 25px; cursor: pointer;">Upcoming</button>
+                <button class="filter-btn" onclick="filterAuctions('ended')" style="padding: 0.5rem 1rem; border: 2px solid var(--auction-ended); background: transparent; color: var(--auction-ended); border-radius: 25px; cursor: pointer;">Ended</button>
+            </div>
+        </section>
+
+        <!-- Auctions Grid - Populated by JavaScript -->
+        <section class="auctions-section">
+            <div id="auctionsGrid" class="auction-grid">
+                <!-- Auction cards will be dynamically inserted here -->
+                <div class="auction-loading">
+                    <p>Loading auctions...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auction Terms and Conditions -->
+        <section id="terms" class="auction-terms">
+            <h3>Auction Terms & Conditions</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div>
+                    <h4 style="color: var(--snoz-primary); margin-bottom: 0.5rem;">Bidding Process</h4>
+                    <ul>
+                        <li>All bids are binding and cannot be retracted</li>
+                        <li>Minimum bid increments are specified for each auction</li>
+                        <li>Bidding ends automatically at the specified time</li>
+                        <li>Highest bidder at auction close wins the artwork</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--snoz-primary); margin-bottom: 0.5rem;">Payment & Shipping</h4>
+                    <ul>
+                        <li>Payment due within 48 hours of auction close</li>
+                        <li>Accepted payment methods: Credit card, bank transfer</li>
+                        <li>Buyer responsible for shipping and insurance costs</li>
+                        <li>Professional packaging and handling included</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--snoz-primary); margin-bottom: 0.5rem;">Authenticity & Condition</h4>
+                    <ul>
+                        <li>All artworks guaranteed authentic and original</li>
+                        <li>Certificate of authenticity included with purchase</li>
+                        <li>Detailed condition reports available upon request</li>
+                        <li>7-day return policy for authenticity disputes only</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--snoz-primary); margin-bottom: 0.5rem;">Legal Notice</h4>
+                    <ul>
+                        <li>Auctions governed by [State/Country] law</li>
+                        <li>Disputes resolved through binding arbitration</li>
+                        <li>Artworks sold "as is" with no warranty implied</li>
+                        <li>By bidding, you agree to these terms</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Future: Convert to Liquid snippet -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Elijah Snoz. All rights reserved. | <a href="#terms" style="color: var(--snoz-accent);">Auction Terms</a> | <a href="../index.html#contact" style="color: var(--snoz-accent);">Contact</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/auctions.js"></script>
+    
+    <script>
+        /**
+         * Filter auctions by status
+         * Future: This will be enhanced with Shopify collection filtering
+         */
+        function filterAuctions(status) {
+            const cards = document.querySelectorAll('.auction-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.background = 'transparent';
+                btn.style.color = btn.style.borderColor;
+            });
+            
+            event.target.classList.add('active');
+            event.target.style.background = event.target.style.borderColor;
+            event.target.style.color = 'white';
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (status === 'all' || card.classList.contains(status)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /**
+         * Simple cart functionality
+         * Future: Replace with Shopify cart API
+         */
+        function toggleCart() {
+            alert('Cart functionality will be integrated with main shop system');
+        }
+
+        // Initialize filter buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up filter button styles
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.background = this.style.borderColor;
+                        this.style.color = 'white';
+                    }
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.background = 'transparent';
+                        this.style.color = this.style.borderColor;
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Future Shopify Integration Points -->
+    <!--
+    {% comment %}
+    Shopify Integration Notes:
+    1. Replace auction data loading with Shopify Collections/Products
+    2. Convert bidding system to use Shopify checkout process
+    3. Integrate with auction management apps like:
+       - Auction Nudge
+       - BidJS
+       - Custom auction app development
+    4. Use Shopify customer accounts for bid tracking
+    5. Convert to .liquid template with proper sections
+    {% endcomment %}
+    -->
+</body>
+</html>

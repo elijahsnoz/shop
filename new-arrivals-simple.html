@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals - SNOZ STORE</title>
+    <link rel="stylesheet" href="css/simple-shop.css">
+    <link rel="stylesheet" href="css/new-arrivals-simple.css">
+</head>
+<body>
+    <!-- Header - Simple Off-White Inspired -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index-simple.html" class="logo-link"><img src="assets/images/snozlogo.png" alt="SNOZ Logo" class="logo-image"><span class="logo-text">SNOZ</span></a>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index-simple.html" class="nav-link">Home</a></li>
+                    <li><a href="index-simple.html#shop" class="nav-link">Shop</a></li>
+                    <li><a href="new-arrivals-simple.html" class="nav-link active">New Arrivals</a></li>
+                    <li><a href="auctions-simple.html" class="nav-link">Auctions</a></li>
+                    <li><a href="index-simple.html#blog" class="nav-link">Studio</a></li>
+                    <li><a href="index-simple.html#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="search-btn" onclick="toggleSearch()">Search</button>
+                <a href="#wishlist" class="action-link">Wishlist</a>
+                <a href="cart-simple.html" class="cart-link">
+                    Cart (<span class="cart-count" id="cartCount">0</span>)
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <div class="search-bar">
+                <input type="text" placeholder="Search artwork, prints..." id="searchInput">
+                <button class="close-search" onclick="toggleSearch()">×</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="arrivals-hero">
+        <div class="section-container">
+            <div class="hero-content">
+                <div class="arrival-badge">New Arrivals</div>
+                <h1 class="section-title">Latest Artwork</h1>
+                <p class="section-subtitle">Fresh pieces from the studio</p>
+                <p class="hero-description">
+                    Discover the newest additions to the SNOZ collection. Each piece is an original work, 
+                    created with passion and attention to detail.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Grid -->
+    <section class="arrivals-section">
+        <div class="section-container">
+            <div class="arrivals-grid">
+                <!-- Special $1 Offer -->
+                <article class="arrival-card featured">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Dual Reality" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge special">Special Offer</span>
+                            <span class="badge new">New</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Dual Reality</h3>
+                        <p class="artwork-medium">Digital Art Print</p>
+                        <p class="artwork-size">12" x 16"</p>
+                        <p class="artwork-description">
+                            A mesmerizing exploration of duality and contrast in contemporary art. 
+                            This unique piece captures the essence of opposing forces.
+                        </p>
+                        <div class="pricing">
+                            <span class="original-price">$25</span>
+                            <span class="current-price">$1</span>
+                            <span class="price-note">Introductory Offer</span>
+                        </div>
+                        <div class="availability available">Available</div>
+                        <button class="btn-add-to-cart" onclick="addToCart(100, 'Dual Reality', 1)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Original Artworks -->
+                <article class="arrival-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Urban Expression" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge original">Original</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Urban Expression</h3>
+                        <p class="artwork-medium">Acrylic on Canvas</p>
+                        <p class="artwork-size">24" x 30"</p>
+                        <p class="artwork-description">
+                            Bold strokes and vibrant colors define this striking contemporary piece. 
+                            A testament to modern urban expression.
+                        </p>
+                        <div class="pricing">
+                            <span class="current-price">$1,200</span>
+                        </div>
+                        <div class="availability available">Available</div>
+                        <button class="btn-add-to-cart" onclick="addToCart(101, 'Urban Expression', 1200)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="arrival-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art3.JPG" alt="Contemporary Flow" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge original">Original</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Contemporary Flow</h3>
+                        <p class="artwork-medium">Acrylic on Canvas</p>
+                        <p class="artwork-size">28" x 36"</p>
+                        <p class="artwork-description">
+                            A unique perspective on modern artistic expression, blending traditional 
+                            techniques with contemporary themes.
+                        </p>
+                        <div class="pricing">
+                            <span class="current-price">$1,450</span>
+                        </div>
+                        <div class="availability available">Available</div>
+                        <button class="btn-add-to-cart" onclick="addToCart(102, 'Contemporary Flow', 1450)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <article class="arrival-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art4.JPG" alt="Modern Perspective" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge original">Original</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Modern Perspective</h3>
+                        <p class="artwork-medium">Mixed Media on Canvas</p>
+                        <p class="artwork-size">24" x 32"</p>
+                        <p class="artwork-description">
+                            An innovative exploration of form and color, this piece challenges 
+                            traditional perspectives on contemporary art.
+                        </p>
+                        <div class="pricing">
+                            <span class="current-price">$980</span>
+                        </div>
+                        <div class="availability available">Available</div>
+                        <button class="btn-add-to-cart" onclick="addToCart(103, 'Modern Perspective', 980)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Coming Soon Items -->
+                <article class="arrival-card coming-soon">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/IMG_0480.jpg" alt="Work in Progress" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Studio Series #1</h3>
+                        <p class="artwork-medium">Acrylic on Canvas</p>
+                        <p class="artwork-size">30" x 40"</p>
+                        <p class="artwork-description">
+                            Currently in development. This ambitious piece explores new territories 
+                            in abstract expressionism.
+                        </p>
+                        <div class="pricing">
+                            <span class="current-price">TBA</span>
+                        </div>
+                        <div class="availability coming-soon">Coming Soon</div>
+                        <button class="btn-notify" onclick="notifyWhenAvailable(104)">
+                            Notify When Available
+                        </button>
+                    </div>
+                </article>
+
+                <article class="arrival-card coming-soon">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/IMG_0485.jpg" alt="Work in Progress" class="artwork-image">
+                        <div class="card-badges">
+                            <span class="badge coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="artwork-title">Studio Series #2</h3>
+                        <p class="artwork-medium">Mixed Media on Canvas</p>
+                        <p class="artwork-size">24" x 36"</p>
+                        <p class="artwork-description">
+                            A continuation of the studio series, exploring the relationship between 
+                            color and emotion in contemporary art.
+                        </p>
+                        <div class="pricing">
+                            <span class="current-price">TBA</span>
+                        </div>
+                        <div class="availability coming-soon">Coming Soon</div>
+                        <button class="btn-notify" onclick="notifyWhenAvailable(105)">
+                            Notify When Available
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="section-container">
+            <div class="newsletter-content">
+                <h2 class="section-title">Stay Updated</h2>
+                <p class="section-subtitle">Be the first to know about new arrivals and exclusive offers</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+                <p class="newsletter-note">No spam, only art updates and new releases.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">SNOZ STORE</h3>
+                    <p class="footer-text">Contemporary art online</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="index-simple.html#shop" class="footer-link">Original Art</a></li>
+                        <li><a href="#" class="footer-link">Prints</a></li>
+                        <li><a href="new-arrivals-simple.html" class="footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="index-simple.html#about" class="footer-link">About</a></li>
+                        <li><a href="index-simple.html#blog" class="footer-link">Studio</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SNOZ STORE. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/simple-shop.js"></script>
+    <script src="js/new-arrivals-simple.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 $1 Special Offer - Dual Reality Art | SNOZ</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .special-offer-page {
+            background: linear-gradient(135deg, #ff6b35, #ff5722);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .offer-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .countdown-timer {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        .price-comparison {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .old-price {
+            text-decoration: line-through;
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+        .new-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        .features-list {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .features-list li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .features-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+        }
+        .cta-button {
+            background: #ffd700;
+            color: #333;
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: buttonPulse 3s infinite;
+            margin: 1rem;
+        }
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+        }
+        .artwork-showcase {
+            margin: 3rem 0;
+        }
+        .artwork-showcase img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .testimonial {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ" style="height: 50px;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="dollar-offer.html" class="active">$1 Offer</a></li>
+                <li id="currency-selector-container">
+                    <!-- Currency selector will be dynamically inserted here -->
+                </li>
+                <li>
+                    <a href="cart.html" class="cart-icon">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="special-offer-page">
+        <div class="offer-container">
+            <h1>🎉 SPECIAL $1 ARTWORK OFFER</h1>
+            <h2>"Dual Reality" - Limited Time Only</h2>
+            
+            <div class="countdown-timer">
+                <h3>⏰ OFFER EXPIRES IN:</h3>
+                <div id="countdown" style="font-size: 2rem; font-weight: bold;">
+                    <span id="days">2</span>d 
+                    <span id="hours">23</span>h 
+                    <span id="minutes">59</span>m 
+                    <span id="seconds">59</span>s
+                </div>
+            </div>
+
+            <div class="price-comparison">
+                <div class="old-price" data-price="25">$25</div>
+                <div style="font-size: 2rem;">→</div>
+                <div class="new-price" data-price="1">$1</div>
+            </div>
+
+            <div class="artwork-showcase">
+                <img src="assets/images/The artist/Art for sale/dual.jpg" alt="Dual Reality Artwork">
+                <h3>Dual Reality - Digital Art Masterpiece</h3>
+            </div>
+
+            <div class="features-list">
+                <h3>What You Get for Just $1:</h3>
+                <ul>
+                    <li>High-resolution digital artwork (300 DPI)</li>
+                    <li>Multiple format downloads (JPG, PNG, PDF)</li>
+                    <li>Commercial usage license included</li>
+                    <li>Certificate of authenticity</li>
+                    <li>FREE worldwide shipping (digital delivery)</li>
+                    <li>Instant download after purchase</li>
+                    <li>Lifetime access to re-download</li>
+                    <li>Perfect for home/office decoration</li>
+                </ul>
+            </div>
+
+            <div class="testimonial">
+                <p>"Dual Reality captures the essence of contemporary life - the balance between our digital and physical worlds. The composition is mesmerizing and the symbolism runs deep." - Art Collector Review</p>
+            </div>
+
+            <button class="cta-button" onclick="addSpecialOffer()">
+                🎨 GET THIS ARTWORK FOR $1
+            </button>
+
+            <div style="margin-top: 2rem;">
+                <p><strong>96% OFF</strong> - Original price <span data-price="25">$25</span>, now just <span data-price="1">$1</span>!</p>
+                <p>✅ Live payment processing with Paystack</p>
+                <p>✅ Secure checkout in under 60 seconds</p>
+                <p>✅ No hidden fees - exactly $1 total</p>
+            </div>
+
+            <div style="margin-top: 3rem; font-size: 0.9rem; opacity: 0.8;">
+                <p>This is a limited-time promotional offer to introduce you to Elijah Snoz's artwork collection. Perfect for art lovers, collectors, and anyone looking to enhance their space with meaningful contemporary art.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content" style="text-align: center; max-width: 400px;">
+            <h3>🎉 Added to Cart!</h3>
+            <p>"Dual Reality" has been added to your cart for $1</p>
+            <button class="btn" onclick="proceedToCheckout()">Complete Purchase Now</button>
+            <button class="btn btn-outline" onclick="closeModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="js/paystack-integration.js"></script>
+    <script>
+        // Countdown timer
+        function initCountdown() {
+            const endTime = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000) + (59 * 60 * 1000) + (59 * 1000);
+            
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const timeLeft = endTime - now;
+                
+                if (timeLeft > 0) {
+                    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('days').textContent = days;
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                } else {
+                    clearInterval(timer);
+                    document.getElementById('countdown').innerHTML = '<span style="color: #ff4444;">OFFER EXPIRED</span>';
+                }
+            }, 1000);
+        }
+
+        function addSpecialOffer() {
+            if (window.artCart) {
+                window.artCart.addToCart({
+                    id: 100,
+                    name: 'Dual Reality',
+                    price: 1,
+                    image: 'assets/images/The artist/Art for sale/dual.jpg'
+                });
+                document.getElementById('successModal').style.display = 'flex';
+            }
+        }
+
+        function proceedToCheckout() {
+            if (window.artCart) {
+                closeModal();
+                window.artCart.startCheckoutProcess();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function toggleCart() {
+            // This will be handled by the paystack integration
+        }
+
+        // Initialize countdown
+        document.addEventListener('DOMContentLoaded', initCountdown);
+    </script>
+    
+    <!-- Currency Converter -->
+    <script src="js/currency-converter.js"></script>
+    
+    <!-- ON Light Indicator -->
+    <script src="js/on-light-indicator.js"></script>
+    
+    <!-- Search Functionality -->
+    <script src="js/search-functionality.js"></script>
+    
+    <!-- Wishlist Functionality -->
+    <script src="js/wishlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$1 Payment Test - SNOZ Art</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .test-item {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        .test-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00c851;
+            margin: 1rem 0;
+        }
+        .test-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 1rem;
+        }
+        .test-status {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+        .test-debug {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="new-arrivals.html">← Back to Shop</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="test-container">
+                <h1>🧪 Payment System Test</h1>
+                <p>Test the $1 special offer payment integration</p>
+                
+                <div class="test-item">
+                    <img src="assets/images/The artist/Art for sale/dual.jpg" alt="Dual Reality" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                    <h3>Dual Reality - Special Test</h3>
+                    <div class="test-price">$1.00</div>
+                    <div style="margin: 1rem 0;">
+                        <span style="background: #00c851; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.9rem;">✅ FREE SHIPPING</span>
+                    </div>
+                    
+                    <button id="paystackTest" class="test-btn">
+                        💳 Test $1 Payment with Paystack
+                    </button>
+                    
+                    <button id="debugInfo" class="test-btn" style="background: #6c757d;">
+                        🔍 Debug Info
+                    </button>
+                </div>
+
+                <div id="testStatus" class="test-status">
+                    <h4>Test Status:</h4>
+                    <div id="statusMessage"></div>
+                </div>
+
+                <div id="debugOutput" class="test-debug" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        const PAYSTACK_PUBLIC_KEY = 'pk_live_204d25ffd08f7b6071dbcca96d3e10773c1e9319';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            setupTestPage();
+        });
+
+        function setupTestPage() {
+            const testBtn = document.getElementById('paystackTest');
+            const debugBtn = document.getElementById('debugInfo');
+            
+            testBtn.addEventListener('click', testPaystackPayment);
+            debugBtn.addEventListener('click', showDebugInfo);
+            
+            // Check if Paystack is loaded
+            if (typeof PaystackPop === 'undefined') {
+                showStatus('❌ Paystack script not loaded properly', 'error');
+                setTimeout(() => {
+                    location.reload();
+                }, 3000);
+            } else {
+                showStatus('✅ Paystack script loaded successfully', 'success');
+            }
+        }
+
+        function testPaystackPayment() {
+            const testData = {
+                email: 'test@example.com',
+                amount: 100, // $1.00 in kobo (smallest unit)
+                currency: 'USD',
+                ref: generateReference(),
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Test Item",
+                            variable_name: "test_item",
+                            value: "Dual Reality - $1 Special Offer"
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    showStatus(`✅ Payment Success! Reference: ${response.reference}`, 'success');
+                    console.log('Payment successful:', response);
+                },
+                onClose: function() {
+                    showStatus('⚠️ Payment window closed', 'warning');
+                }
+            };
+
+            try {
+                showStatus('🚀 Initializing Paystack payment...', 'info');
+                const handler = PaystackPop.setup(testData);
+                handler.openIframe();
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                console.error('Paystack error:', error);
+            }
+        }
+
+        function generateReference() {
+            const timestamp = Date.now();
+            const random = Math.floor(Math.random() * 1000);
+            return `SNOZ_TEST_${timestamp}_${random}`;
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('testStatus');
+            const messageDiv = document.getElementById('statusMessage');
+            
+            statusDiv.style.display = 'block';
+            messageDiv.innerHTML = message;
+            
+            const colors = {
+                success: '#d4edda',
+                error: '#f8d7da',
+                warning: '#fff3cd',
+                info: '#d1ecf1'
+            };
+            
+            statusDiv.style.backgroundColor = colors[type] || colors.info;
+            statusDiv.style.border = `1px solid ${colors[type] || colors.info}`;
+        }
+
+        function showDebugInfo() {
+            const debugDiv = document.getElementById('debugOutput');
+            const debugInfo = {
+                'Paystack Script Loaded': typeof PaystackPop !== 'undefined',
+                'Public Key': PAYSTACK_PUBLIC_KEY,
+                'Key Type': PAYSTACK_PUBLIC_KEY.startsWith('pk_live_') ? 'Live Key' : 'Test Key',
+                'Test Amount': '$1.00 (100 kobo)',
+                'Currency': 'USD',
+                'Browser': navigator.userAgent,
+                'Current Time': new Date().toISOString(),
+                'Local Storage Cart': localStorage.getItem('snoz-cart'),
+                'Page URL': window.location.href
+            };
+
+            debugDiv.textContent = JSON.stringify(debugInfo, null, 2);
+            debugDiv.style.display = debugDiv.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

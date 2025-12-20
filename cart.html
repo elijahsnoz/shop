@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - SNOZ Contemporary Art</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#shop">Shop</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="dollar-offer.html" class="special-link">🎉 $1 Offer</a></li>
+                <li><a href="payment-demo.html">💳 Payment Demo</a></li>
+                <li><a href="auctions.html">Auctions</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li>
+                    <div class="cart-icon active">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Page Content -->
+    <main class="cart-main">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Your Art Collection</h1>
+                <div class="cart-breadcrumb">
+                    <a href="new-arrivals.html">← Continue Shopping</a>
+                </div>
+            </div>
+
+            <div class="cart-container">
+                <!-- Cart Items Section -->
+                <div class="cart-items-section">
+                    <div id="cartItemsList" class="cart-items-list">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div id="emptyCart" class="empty-cart" style="display: none;">
+                        <div class="empty-cart-content">
+                            <div class="empty-cart-icon">🎨</div>
+                            <h2>Your collection is empty</h2>
+                            <p>Discover amazing artwork from Elijah Snoz</p>
+                            <a href="new-arrivals.html" class="btn">Browse Artwork</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Summary Section -->
+                <div class="cart-summary-section">
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-line">
+                            <span>Subtotal:</span>
+                            <span id="subtotalAmount">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-line">
+                            <span>Shipping:</span>
+                            <span id="shippingAmount">$15.00</span>
+                        </div>
+                        
+                        <div class="free-shipping-notice" id="freeShippingNotice" style="display: none;">
+                            <div class="notice-content">
+                                ✅ <strong>Free shipping applied!</strong>
+                                <small>Special offer or order over $100</small>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-line total-line">
+                            <span><strong>Total:</strong></span>
+                            <span id="totalAmount"><strong>$0.00</strong></span>
+                        </div>
+
+                        <div class="cart-actions">
+                            <button id="checkoutBtn" class="btn btn-primary checkout-btn" disabled>
+                                🔒 Secure Checkout (NGN)
+                            </button>
+                            <a href="international-payment.html" class="btn btn-outline" style="text-decoration: none; display: block; text-align: center; margin-top: 0.5rem; padding: 0.75rem;">
+                                🌍 International Payment Options
+                            </a>
+                            <button id="testPaystackBtn" class="btn" style="background: #6c757d; color: white; margin-top: 0.5rem; width: 100%; border: none; padding: 0.5rem; border-radius: 8px; cursor: pointer;">
+                                🧪 Test Paystack ($1)
+                            </button>
+                            <div class="security-badges">
+                                <span>🔒 SSL Secured</span>
+                                <span>💳 Paystack Protected</span>
+                            </div>
+                        </div>
+
+                        <div class="payment-methods">
+                            <h4>Accepted Payment Methods</h4>
+                            <div class="payment-icons">
+                                <span>💳 Visa</span>
+                                <span>💳 Mastercard</span>
+                                <span>🏦 Bank Transfer</span>
+                                <span>📱 Mobile Money</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Offers -->
+                    <div class="special-offers">
+                        <h4>🎯 Special Offers</h4>
+                        <div class="offer-item">
+                            <div class="offer-badge">$1 SPECIAL</div>
+                            <p><strong>"Dual Reality"</strong> - Limited time offer with free shipping!</p>
+                            <a href="dollar-offer.html" class="btn btn-small">View Offer</a>
+                        </div>
+                        <div class="offer-item">
+                            <div class="offer-badge">FREE SHIPPING</div>
+                            <p>Orders over $100 qualify for <strong>free shipping</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recently Viewed -->
+            <section class="recently-viewed">
+                <h3>You might also like</h3>
+                <div class="recommended-items">
+                    <div class="recommended-item">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Midnight Reflections">
+                        <h4>Midnight Reflections</h4>
+                        <div class="price">$1,450</div>
+                        <button class="btn btn-small" onclick="addToCart(101, 'Midnight Reflections', 1450, 'assets/images/studio & blogs/Art1.jpg')">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="recommended-item">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Urban Symphony">
+                        <h4>Urban Symphony</h4>
+                        <div class="price">$1,180</div>
+                        <button class="btn btn-small" onclick="addToCart(102, 'Urban Symphony', 1180, 'assets/images/studio & blogs/Art2.JPG')">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="recommended-item">
+                        <img src="assets/images/The artist/Art for sale/dual.jpg" alt="Dual Reality">
+                        <div class="special-badge">$1 SPECIAL!</div>
+                        <h4>Dual Reality</h4>
+                        <div class="price special-price">$1.00</div>
+                        <button class="btn btn-small special-cta" onclick="addToCart(100, 'Dual Reality', 1, 'assets/images/The artist/Art for sale/dual.jpg')">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SNOZ Art</h3>
+                    <p>Contemporary artwork that speaks to the soul</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="dollar-offer.html">Special Offers</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SNOZ Contemporary Art. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load Paystack script first -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/paystack-integration.js"></script>
+    
+    <!-- ON Light Indicator -->
+    <script src="js/on-light-indicator.js"></script>
+    
+    <!-- Search Functionality -->
+    <script src="js/search-functionality.js"></script>
+    
+    <!-- Wishlist Functionality -->
+    <script src="js/wishlist.js"></script>
+</body>
+</html>

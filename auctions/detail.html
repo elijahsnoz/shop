@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Detail | SNOZ Art Auctions</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Bid on this exclusive contemporary artwork by Elijah Snoz. Live auction with real-time bidding.">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/auctions.css">
+    <link rel="icon" href="../assets/images/snozlogo.png" type="image/png">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/snozlogo.png" alt="SNOZ Art">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#shop">Shop</a></li>
+                <li><a href="../auctions.html">Auctions</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#blog">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="auction-detail">
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb">
+            <a href="../auctions.html">← Back to Auctions</a>
+        </nav>
+
+        <!-- Auction Detail Content - Populated by JavaScript -->
+        <div id="auctionDetail">
+            <div class="auction-loading">
+                <p>Loading auction details...</p>
+            </div>
+        </div>
+
+        <!-- Enhanced Auction Information -->
+        <section class="auction-additional-info">
+            <div class="info-grid">
+                <div class="provenance-section">
+                    <h3>Provenance & Documentation</h3>
+                    <p>This artwork comes directly from the artist's studio with full documentation of authenticity. Each piece includes a signed certificate of authenticity and detailed provenance record.</p>
+                    
+                    <h4>Included with Purchase:</h4>
+                    <ul>
+                        <li>Certificate of Authenticity signed by the artist</li>
+                        <li>Detailed condition report</li>
+                        <li>Professional archival documentation</li>
+                        <li>Care and conservation guidelines</li>
+                    </ul>
+                </div>
+                
+                <div class="shipping-section">
+                    <h3>Shipping & Handling</h3>
+                    <p>Professional art handling and shipping services ensure your artwork arrives safely. All pieces are professionally packed using museum-quality materials.</p>
+                    
+                    <h4>Shipping Details:</h4>
+                    <ul>
+                        <li>Professional crating for works over $1,000</li>
+                        <li>Fully insured shipping via specialized art carriers</li>
+                        <li>White glove delivery service available</li>
+                        <li>International shipping available</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legal Disclaimer -->
+        <section class="auction-disclaimer">
+            <h3>Important Legal Information</h3>
+            <p><strong>Binding Agreement:</strong> By placing a bid, you enter into a legally binding agreement to purchase the artwork if you are the winning bidder. All sales are final.</p>
+            <p><strong>Investment Disclaimer:</strong> Artworks are sold for aesthetic and cultural value. This is not an investment product and future value appreciation is not guaranteed.</p>
+            <p><strong>Condition:</strong> All artworks are sold "as is" with condition reports available upon request. Viewing appointments can be arranged prior to auction close.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Elijah Snoz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/auctions.js"></script>
+    
+    <script>
+        function toggleCart() {
+            alert('Cart functionality will be integrated with main shop system');
+        }
+
+        // Add some custom styling for this page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add breadcrumb styling
+            const breadcrumb = document.querySelector('.breadcrumb');
+            if (breadcrumb) {
+                breadcrumb.style.cssText = `
+                    margin-bottom: 2rem;
+                    padding: 1rem 0;
+                `;
+                
+                const link = breadcrumb.querySelector('a');
+                if (link) {
+                    link.style.cssText = `
+                        color: var(--snoz-primary);
+                        text-decoration: none;
+                        font-weight: 600;
+                    `;
+                }
+            }
+
+            // Style the info sections
+            const infoGrid = document.querySelector('.info-grid');
+            if (infoGrid) {
+                infoGrid.style.cssText = `
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                    gap: 2rem;
+                    margin: 3rem 0;
+                `;
+            }
+
+            const infoSections = document.querySelectorAll('.provenance-section, .shipping-section');
+            infoSections.forEach(section => {
+                section.style.cssText = `
+                    background: var(--snoz-light);
+                    padding: 2rem;
+                    border-radius: 12px;
+                `;
+                
+                const h3 = section.querySelector('h3');
+                if (h3) {
+                    h3.style.cssText = `
+                        color: var(--snoz-primary);
+                        margin-bottom: 1rem;
+                        font-size: 1.3rem;
+                    `;
+                }
+
+                const h4 = section.querySelector('h4');
+                if (h4) {
+                    h4.style.cssText = `
+                        color: var(--snoz-secondary);
+                        margin: 1.5rem 0 0.5rem 0;
+                        font-size: 1.1rem;
+                    `;
+                }
+
+                const ul = section.querySelector('ul');
+                if (ul) {
+                    ul.style.cssText = `
+                        color: var(--snoz-dark);
+                        line-height: 1.6;
+                    `;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

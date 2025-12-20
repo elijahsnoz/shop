@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auctions - SNOZ STORE</title>
+    <link rel="stylesheet" href="css/simple-shop.css">
+    <link rel="stylesheet" href="css/auctions-simple.css">
+</head>
+<body>
+    <!-- Header - Simple Off-White Inspired -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index-simple.html" class="logo-link"><img src="assets/images/snozlogo.png" alt="SNOZ Logo" class="logo-image"><span class="logo-text">SNOZ</span></a>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index-simple.html" class="nav-link">Home</a></li>
+                    <li><a href="index-simple.html#shop" class="nav-link">Shop</a></li>
+                    <li><a href="new-arrivals-simple.html" class="nav-link">New Arrivals</a></li>
+                    <li><a href="auctions-simple.html" class="nav-link active">Auctions</a></li>
+                    <li><a href="index-simple.html#blog" class="nav-link">Studio</a></li>
+                    <li><a href="index-simple.html#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="search-btn" onclick="toggleSearch()">Search</button>
+                <a href="#wishlist" class="action-link">Wishlist</a>
+                <a href="cart-simple.html" class="cart-link">
+                    Cart (<span class="cart-count" id="cartCount">0</span>)
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <div class="search-bar">
+                <input type="text" placeholder="Search artwork, prints..." id="searchInput">
+                <button class="close-search" onclick="toggleSearch()">×</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auctions Hero -->
+    <section class="auctions-hero">
+        <div class="section-container">
+            <div class="hero-content">
+                <h1 class="section-title">Art Auctions</h1>
+                <p class="section-subtitle">Exclusive artworks available for bidding</p>
+                <p class="hero-description">
+                    Discover unique pieces and rare collections through our curated auction events. 
+                    Each auction features carefully selected artworks with detailed provenance.
+                </p>
+                <div class="auction-disclaimer">
+                    <p><strong>Important:</strong> All bids are binding commitments. Please review our auction terms before participating.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Auctions -->
+    <section class="live-auctions">
+        <div class="section-container">
+            <h2 class="section-title">Live Auctions</h2>
+            <p class="section-subtitle">Current bidding opportunities</p>
+            
+            <div class="auctions-grid">
+                <!-- Live Auction Item -->
+                <article class="auction-item live">
+                    <div class="auction-image">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Abstract Expression Series" class="artwork-image">
+                        <div class="auction-badges">
+                            <span class="badge live">Live</span>
+                            <span class="badge ending-soon">Ending Soon</span>
+                        </div>
+                        <div class="time-remaining" id="auction-timer-1">
+                            <span class="timer-label">Time Remaining:</span>
+                            <div class="timer">
+                                <span id="hours-1">02</span>h 
+                                <span id="minutes-1">45</span>m 
+                                <span id="seconds-1">30</span>s
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="auction-details">
+                        <h3 class="auction-title">Abstract Expression Series #1</h3>
+                        <p class="auction-medium">Original Acrylic on Canvas</p>
+                        <p class="auction-size">36" x 48" (91cm x 122cm)</p>
+                        <p class="auction-year">2024</p>
+                        
+                        <div class="bidding-info">
+                            <div class="current-bid">
+                                <span class="bid-label">Current Bid:</span>
+                                <span class="bid-amount" id="current-bid-1">$2,400</span>
+                            </div>
+                            <div class="bid-count">
+                                <span id="bid-count-1">12</span> bids
+                            </div>
+                        </div>
+                        
+                        <div class="bid-controls">
+                            <div class="bid-input-group">
+                                <input type="number" class="bid-input" id="bid-input-1" placeholder="Enter bid amount" min="2500" step="50">
+                                <button class="btn-place-bid" onclick="placeBid(1)">Place Bid</button>
+                            </div>
+                            <p class="min-bid-note">Minimum bid: $2,450</p>
+                        </div>
+                        
+                        <div class="auction-actions">
+                            <button class="btn-watch" onclick="watchAuction(1)">Watch Auction</button>
+                            <a href="#" class="view-details">View Details</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Upcoming Auction -->
+                <article class="auction-item upcoming">
+                    <div class="auction-image">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Urban Symphony" class="artwork-image">
+                        <div class="auction-badges">
+                            <span class="badge upcoming">Upcoming</span>
+                        </div>
+                        <div class="start-time">
+                            <span class="timer-label">Starts In:</span>
+                            <div class="timer">
+                                <span id="days-2">2</span>d 
+                                <span id="hours-2">14</span>h 
+                                <span id="minutes-2">30</span>m
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="auction-details">
+                        <h3 class="auction-title">Urban Symphony</h3>
+                        <p class="auction-medium">Mixed Media on Canvas</p>
+                        <p class="auction-size">30" x 40" (76cm x 102cm)</p>
+                        <p class="auction-year">2024</p>
+                        
+                        <div class="estimate">
+                            <span class="estimate-label">Estimate:</span>
+                            <span class="estimate-range">$1,800 - $2,500</span>
+                        </div>
+                        
+                        <div class="pre-auction-info">
+                            <p class="starting-bid">Starting Bid: $1,200</p>
+                            <p class="reserve-status">Reserve: $1,800</p>
+                        </div>
+                        
+                        <div class="auction-actions">
+                            <button class="btn-notify" onclick="notifyAuctionStart(2)">Notify Me</button>
+                            <a href="#" class="view-details">View Details</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Past Auction for Reference -->
+                <article class="auction-item past">
+                    <div class="auction-image">
+                        <img src="assets/images/studio & blogs/Art3.JPG" alt="Contemporary Flow" class="artwork-image">
+                        <div class="auction-badges">
+                            <span class="badge sold">Sold</span>
+                        </div>
+                    </div>
+                    
+                    <div class="auction-details">
+                        <h3 class="auction-title">Contemporary Flow</h3>
+                        <p class="auction-medium">Acrylic on Canvas</p>
+                        <p class="auction-size">28" x 36" (71cm x 91cm)</p>
+                        <p class="auction-year">2024</p>
+                        
+                        <div class="final-result">
+                            <span class="result-label">Hammer Price:</span>
+                            <span class="hammer-price">$3,200</span>
+                        </div>
+                        
+                        <div class="sale-info">
+                            <p class="sale-date">Sold: December 15, 2024</p>
+                            <p class="estimate-achieved">Above high estimate</p>
+                        </div>
+                        
+                        <div class="auction-actions">
+                            <a href="#" class="view-details">View Results</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Auctions Work -->
+    <section class="auction-info">
+        <div class="section-container">
+            <h2 class="section-title">How Our Auctions Work</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">1</div>
+                    <h3 class="info-title">Register</h3>
+                    <p class="info-description">Create an account and verify your identity to participate in auctions.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">2</div>
+                    <h3 class="info-title">Browse & Research</h3>
+                    <p class="info-description">Explore available artworks, view detailed descriptions, and set your budget.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">3</div>
+                    <h3 class="info-title">Bid</h3>
+                    <p class="info-description">Place bids during live auctions or set maximum bids for automatic bidding.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">4</div>
+                    <h3 class="info-title">Win & Collect</h3>
+                    <p class="info-description">Complete payment and arrange secure shipping for your winning bids.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="section-container">
+            <div class="newsletter-content">
+                <h2 class="section-title">Auction Alerts</h2>
+                <p class="section-subtitle">Be notified of upcoming auctions and exclusive previews</p>
+                <form class="newsletter-form" onsubmit="handleAuctionNewsletter(event)">
+                    <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+                <p class="newsletter-note">Get early access to auction catalogs and previews.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">SNOZ STORE</h3>
+                    <p class="footer-text">Contemporary art online</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="index-simple.html#shop" class="footer-link">Original Art</a></li>
+                        <li><a href="#" class="footer-link">Prints</a></li>
+                        <li><a href="new-arrivals-simple.html" class="footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Auctions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Live Auctions</a></li>
+                        <li><a href="#" class="footer-link">Upcoming</a></li>
+                        <li><a href="#" class="footer-link">Results</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Auction Terms</a></li>
+                        <li><a href="#" class="footer-link">Bidding Help</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SNOZ STORE. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/simple-shop.js"></script>
+    <script src="js/auctions-simple.js"></script>
+</body>
+</html>

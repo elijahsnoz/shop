@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals - SNOZ Contemporary Art</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/new-arrivals.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#shop">Shop</a></li>
+                <li><a href="new-arrivals.html" class="active">New Arrivals</a></li>
+                <li><a href="dollar-offer.html" class="special-link">🎉 $1 Offer</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li><a href="auctions.html">Auctions</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li id="currency-selector-container">
+                    <!-- Currency selector will be dynamically inserted here -->
+                </li>
+                <li>
+                    <a href="cart.html" class="cart-icon">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero new-arrivals-hero">
+        <div class="container">
+            <div class="arrival-badge">🔥 FRESH ARRIVALS</div>
+            <div class="live-mode-badge">🔴 LIVE PAYMENTS ACTIVE</div>
+            <h1>New Artwork Collection</h1>
+            <p>Latest pieces from Elijah Snoz's studio - Limited availability</p>
+            <div class="urgency-timer">
+                <span>⏰ Early Bird Pricing Ends In: </span>
+                <div class="countdown" id="earlyBirdTimer">
+                    <span id="hours">24</span>h 
+                    <span id="minutes">00</span>m 
+                    <span id="seconds">00</span>s
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Fresh From The Studio</h2>
+            <p class="section-subtitle">Brand new pieces available for immediate purchase - Only 1-2 pieces of each available</p>
+            
+            <div class="shop-grid">
+                <!-- Special $1 Offer -->
+                <div class="product-card special-offer" data-id="100">
+                    <div class="special-badge">🎉 SPECIAL $1 OFFER</div>
+                    <div class="free-shipping-badge">FREE SHIPPING</div>
+                    <img src="assets/images/The artist/Art for sale/dual.jpg" alt="Dual Reality">
+                    <div class="card-content">
+                        <h3>Dual Reality</h3>
+                        <p>A mesmerizing exploration of duality and contrast in contemporary art. This unique piece captures the essence of opposing forces in perfect harmony - light and shadow, chaos and order, emotion and logic. A powerful statement piece that speaks to the complexity of human experience and the beauty found in contradictions.</p>
+                        <div class="dimensions">Digital Art Print • 12" x 16" • Limited Release • 2025</div>
+                        <div class="price-container">
+                            <div class="original-price" data-price="25">$25</div>
+                            <div class="price" data-price="1">$1 <span class="special-price">Introductory Price!</span></div>
+                        </div>
+                        <div class="availability available special">🔥 Limited Time - Only $1!</div>
+                        <div class="shipping-info">📦 FREE WORLDWIDE SHIPPING included!</div>
+                        <div class="social-proof">✨ 47 people viewed this today</div>
+                        <button class="btn btn-small cta-button special-cta" onclick="addToCart(100, 'Dual Reality', 1, 'assets/images/The artist/Art for sale/dual.jpg')">
+                            Get This Deal - Only $1!
+                        </button>
+                        <div class="trust-signals">
+                            <small>✓ Instant digital download ✓ High resolution ✓ Commercial license ✓ FREE shipping</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Limited Edition Fresh Piece 1 -->
+                <div class="product-card featured" data-id="101">
+                    <div class="limited-badge">Only 1 Available</div>
+                    <div class="new-badge">NEW</div>
+                    <img src="assets/images/studio & blogs/Art1.jpg" alt="Midnight Reflections">
+                    <div class="card-content">
+                        <h3>Midnight Reflections</h3>
+                        <p>Fresh from the studio this week. Bold abstract expressionist piece exploring the interplay between darkness and light. Mixed media on canvas.</p>
+                        <div class="dimensions">36" x 48" • Mixed Media • 2025</div>
+                        <div class="price-container">
+                            <div class="original-price" data-price="1800">$1,800</div>
+                            <div class="price" data-price="1450">$1,450 <span class="early-bird">Early Bird Price</span></div>
+                        </div>
+                        <div class="availability available urgent">🔥 Last One!</div>
+                        <div class="social-proof">✨ 3 people viewed this today</div>
+                        <button class="btn btn-small cta-button" onclick="addToCart(101, 'Midnight Reflections', 1450, 'assets/images/studio & blogs/Art1.jpg')">
+                            Secure This Piece Now
+                        </button>
+                        <div class="trust-signals">
+                            <small>✓ Certificate of Authenticity ✓ 30-day return policy ✓ Insured shipping</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Limited Edition Fresh Piece 2 -->
+                <div class="product-card featured" data-id="102">
+                    <div class="limited-badge">Only 2 Available</div>
+                    <div class="new-badge">NEW</div>
+                    <img src="assets/images/studio & blogs/Art2.JPG" alt="Urban Symphony">
+                    <div class="card-content">
+                        <h3>Urban Symphony</h3>
+                        <p>Contemporary urban-inspired piece completed this month. Vibrant colors and dynamic composition capture the energy of modern city life.</p>
+                        <div class="dimensions">30" x 40" • Acrylic & Mixed Media • 2025</div>
+                        <div class="price-container">
+                            <div class="original-price" data-price="1400">$1,400</div>
+                            <div class="price" data-price="1180">$1,180 <span class="early-bird">Early Bird Price</span></div>
+                        </div>
+                        <div class="availability available">Available Now</div>
+                        <div class="social-proof">✨ 5 people viewed this today</div>
+                        <button class="btn btn-small cta-button" onclick="addToCart(102, 'Urban Symphony', 1180, 'assets/images/studio & blogs/Art2.JPG')">
+                            Add to Collection
+                        </button>
+                        <div class="trust-signals">
+                            <small>✓ Certificate of Authenticity ✓ 30-day return policy ✓ Insured shipping</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Affordable Print Option -->
+                <div class="product-card accessible" data-id="103">
+                    <div class="popular-badge">🌟 Best Seller</div>
+                    <img src="assets/images/studio & blogs/Art4.JPG" alt="Signature Print Series #7">
+                    <div class="card-content">
+                        <h3>Signature Print Series #7</h3>
+                        <p>High-quality giclee print on museum-grade paper. Perfect entry point into collecting Elijah Snoz's work.</p>
+                        <div class="dimensions">18" x 24" • Limited Edition Print • Signed & Numbered</div>
+                        <div class="price-container">
+                            <div class="price" data-price="195">$195 <span class="payment-option">or 4 payments of $49</span></div>
+                        </div>
+                        <div class="availability available">12 of 25 remaining</div>
+                        <div class="social-proof">✨ 8 sold this week</div>
+                        <button class="btn btn-small cta-button accessible-cta" onclick="addToCart(103, 'Signature Print Series #7', 195, 'assets/images/studio & blogs/Art4.JPG')">
+                            Start Your Collection
+                        </button>
+                        <div class="trust-signals">
+                            <small>✓ Signed by artist ✓ Free shipping ✓ Ready to frame</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Piece -->
+                <div class="product-card investment" data-id="104">
+                    <div class="investment-badge">💎 Investment Piece</div>
+                    <img src="assets/images/studio & blogs/Art5.png" alt="Collector's Statement #3">
+                    <div class="card-content">
+                        <h3>Collector's Statement #3</h3>
+                        <p>Museum-quality piece with provenance documentation. Ideal for serious collectors and investors in contemporary art.</p>
+                        <div class="dimensions">48" x 60" • Oil & Mixed Media • 2025</div>
+                        <div class="price-container">
+                            <div class="price" data-price="3200">$3,200 <span class="payment-option">Payment plan available</span></div>
+                        </div>
+                        <div class="availability available">1 Available</div>
+                        <div class="investment-note">📈 Artist's work appreciated 40% in 2024</div>
+                        <button class="btn btn-small cta-button investment-cta" onclick="addToCart(104, 'Collectors Statement #3', 3200, 'assets/images/studio & blogs/Art5.png')">
+                            Inquire About Piece
+                        </button>
+                        <div class="trust-signals">
+                            <small>✓ Provenance documentation ✓ Museum framing ✓ White-glove delivery</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waitlist Section for Sold Out Pieces -->
+            <div class="waitlist-section">
+                <h3>Join the Waitlist</h3>
+                <p>Interested in sold-out pieces? Get notified when similar works become available</p>
+                <form class="waitlist-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn">Join Waitlist</button>
+                </form>
+                <div class="waitlist-benefits">
+                    <span>✓ First access to new releases</span>
+                    <span>✓ Collector's newsletter</span>
+                    <span>✓ Studio visit invitations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Social Proof Section -->
+    <section class="trust-section section">
+        <div class="container">
+            <h2>Why Collectors Choose SNOZ</h2>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon">🏛️</div>
+                    <h4>Museum Quality</h4>
+                    <p>Each piece comes with certificate of authenticity and conservation-grade materials</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">📈</div>
+                    <h4>Investment Value</h4>
+                    <p>Artist's work has shown consistent appreciation with gallery representation growing</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">🚚</div>
+                    <h4>Secure Delivery</h4>
+                    <p>Insured shipping with white-glove handling for all original pieces</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">💬</div>
+                    <h4>Direct from Artist</h4>
+                    <p>Purchase directly from Elijah Snoz's studio - no middleman markups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/new-arrivals.js"></script>
+    <script src="js/paystack-integration.js"></script>
+    
+    <style>
+        .cart-icon {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+        }
+        
+        .cart-count {
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+    
+    <script src="js/currency-converter.js"></script>
+    
+    <!-- ON Light Indicator -->
+    <script src="js/on-light-indicator.js"></script>
+    
+    <!-- Search Functionality -->
+    <script src="js/search-functionality.js"></script>
+    
+    <!-- Wishlist Functionality -->
+    <script src="js/wishlist.js"></script>
+    <script>
+        // Initialize Paystack integration when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Override the default cart behavior with Paystack integration
+            if (window.artCart) {
+                console.log('Paystack payment integration activated');
+                
+                // Update checkout button in cart modal
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        const checkoutBtn = document.querySelector('.cart-actions .btn');
+                        if (checkoutBtn && checkoutBtn.textContent === 'Secure Checkout') {
+                            checkoutBtn.className = 'btn checkout-btn';
+                            checkoutBtn.innerHTML = '💳 Pay with Paystack';
+                        }
+                    });
+                });
+                
+                observer.observe(document.body, { childList: true, subtree: true });
+            }
+        });
+    </script>
+</body>
+</html>

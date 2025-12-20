@@ -1,0 +1,515 @@
+/* Auctions Simple - Additional styles for auctions page */
+
+.auctions-hero {
+    padding: 80px 0;
+    background: #f8f8f8;
+    text-align: center;
+}
+
+.hero-description {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.auction-disclaimer {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auction-disclaimer a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.live-auctions {
+    padding: 100px 0;
+}
+
+.auctions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+/* Auction Items */
+.auction-item {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auction-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auction-item.live {
+    border-color: #00c851;
+    box-shadow: 0 0 20px rgba(0,200,81,0.1);
+}
+
+.auction-item.past {
+    opacity: 0.7;
+}
+
+.auction-image {
+    position: relative;
+}
+
+.artwork-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.auction-badges {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.badge {
+    background: #000;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.badge.live {
+    background: #ff3547;
+    animation: pulse-red 2s infinite;
+}
+
+.badge.ending-soon {
+    background: #ff6b35;
+}
+
+.badge.upcoming {
+    background: #333;
+}
+
+.badge.sold {
+    background: #666;
+}
+
+@keyframes pulse-red {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.time-remaining,
+.start-time {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: right;
+}
+
+.timer-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.timer {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: monospace;
+}
+
+/* Auction Details */
+.auction-details {
+    padding: 30px;
+}
+
+.auction-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.auction-medium,
+.auction-size,
+.auction-year {
+    font-size: 13px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.bidding-info {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-bid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bid-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+}
+
+.bid-amount {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+}
+
+.bid-count {
+    font-size: 14px;
+    color: #666;
+}
+
+.estimate {
+    margin: 20px 0;
+}
+
+.estimate-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-right: 10px;
+}
+
+.estimate-range {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pre-auction-info {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 5px;
+}
+
+.starting-bid,
+.reserve-status {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.final-result {
+    margin: 20px 0;
+    padding: 15px;
+    background: #e8f5e8;
+    border-radius: 5px;
+}
+
+.result-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-right: 10px;
+}
+
+.hammer-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #00c851;
+}
+
+.sale-info {
+    margin: 15px 0;
+}
+
+.sale-date,
+.estimate-achieved {
+    font-size: 13px;
+    color: #666;
+    margin: 3px 0;
+}
+
+/* Bid Controls */
+.bid-controls {
+    margin: 25px 0;
+}
+
+.bid-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bid-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bid-input:focus {
+    outline: none;
+    border-color: #000;
+}
+
+.btn-place-bid {
+    padding: 12px 25px;
+    background: #00c851;
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-place-bid:hover {
+    background: #00a844;
+}
+
+.min-bid-note {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Auction Actions */
+.auction-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.btn-watch,
+.btn-notify {
+    padding: 10px 20px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-watch:hover,
+.btn-notify:hover {
+    background: #000;
+    color: #fff;
+}
+
+.view-details {
+    font-size: 12px;
+    color: #666;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.view-details:hover {
+    color: #000;
+}
+
+/* How Auctions Work Section */
+.auction-info {
+    padding: 100px 0;
+    background: #f8f8f8;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.info-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    background: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 auto 20px;
+}
+
+.info-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.info-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    padding: 100px 0;
+    background: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.newsletter-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-section .section-title {
+    color: #fff;
+}
+
+.newsletter-section .section-subtitle {
+    color: #ccc;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0;
+    margin: 40px 0 20px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 16px;
+    background: #fff;
+    outline: none;
+}
+
+.newsletter-btn {
+    padding: 15px 30px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background: #ccc;
+}
+
+.newsletter-note {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .auctions-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .bidding-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .bid-input-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .auction-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auctions-hero {
+        padding: 60px 0;
+    }
+    
+    .live-auctions {
+        padding: 60px 0;
+    }
+    
+    .auction-info {
+        padding: 60px 0;
+    }
+    
+    .auction-details {
+        padding: 20px;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .artwork-image {
+        height: 250px;
+    }
+}

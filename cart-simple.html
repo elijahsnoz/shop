@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - SNOZ STORE</title>
+    <link rel="stylesheet" href="css/simple-shop.css">
+    <link rel="stylesheet" href="css/cart-simple.css">
+</head>
+<body>
+    <!-- Header - Simple Off-White Inspired -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index-simple.html" class="logo-link">
+                    <img src="assets/images/snozlogo.png" alt="SNOZ Logo" class="logo-image">
+                    <span class="logo-text">SNOZ</span>
+                </a>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index-simple.html" class="nav-link">Home</a></li>
+                    <li><a href="index-simple.html#shop" class="nav-link">Shop</a></li>
+                    <li><a href="new-arrivals-simple.html" class="nav-link">New Arrivals</a></li>
+                    <li><a href="auctions-simple.html" class="nav-link">Auctions</a></li>
+                    <li><a href="index-simple.html#blog" class="nav-link">Studio</a></li>
+                    <li><a href="index-simple.html#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="search-btn" onclick="toggleSearch()">Search</button>
+                <a href="#wishlist" class="action-link">Wishlist</a>
+                <a href="cart.html" class="cart-link active">
+                    Cart (<span class="cart-count" id="cartCount">0</span>)
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <div class="search-bar">
+                <input type="text" placeholder="Search artwork, prints..." id="searchInput">
+                <button class="close-search" onclick="toggleSearch()">×</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Page Content -->
+    <main class="cart-main">
+        <div class="section-container">
+            <div class="cart-header">
+                <h1 class="section-title">Shopping Cart</h1>
+                <p class="section-subtitle">Your selected artworks</p>
+                <div class="cart-breadcrumb">
+                    <a href="index-simple.html#shop" class="breadcrumb-link">← Continue Shopping</a>
+                </div>
+            </div>
+
+            <div class="cart-content">
+                <!-- Cart Items Section -->
+                <div class="cart-items-section">
+                    <div id="cartItemsList" class="cart-items-list">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div id="emptyCart" class="empty-cart">
+                        <div class="empty-cart-content">
+                            <div class="empty-cart-icon">🎨</div>
+                            <h2 class="empty-title">Your cart is empty</h2>
+                            <p class="empty-description">Discover original artwork by Elijah Snoz</p>
+                            <a href="index-simple.html#shop" class="btn-primary">Browse Artwork</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Summary Section -->
+                <div class="cart-summary-section">
+                    <div class="cart-summary">
+                        <h3 class="summary-title">Order Summary</h3>
+                        
+                        <div class="summary-line">
+                            <span>Subtotal:</span>
+                            <span id="subtotalAmount">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-line">
+                            <span>Shipping:</span>
+                            <span id="shippingAmount">Free</span>
+                        </div>
+                        
+                        <div class="summary-line total-line">
+                            <span class="total-label">Total:</span>
+                            <span class="total-amount" id="totalAmount">$0.00</span>
+                        </div>
+
+                        <div class="cart-actions">
+                            <button id="checkoutBtn" class="btn-checkout" disabled>
+                                Secure Checkout
+                            </button>
+                            <div class="payment-note">
+                                <p>Free shipping worldwide • SSL secured</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-methods">
+                            <h4 class="payment-title">Payment Methods</h4>
+                            <div class="payment-icons">
+                                <span class="payment-icon">Visa</span>
+                                <span class="payment-icon">Mastercard</span>
+                                <span class="payment-icon">PayPal</span>
+                                <span class="payment-icon">Bank Transfer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Section -->
+            <section class="recommended-section">
+                <h3 class="section-title">You Might Also Like</h3>
+                <div class="recommended-grid">
+                    <div class="recommended-item">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Abstract Expression #1" class="recommended-image">
+                        <div class="recommended-info">
+                            <h4 class="recommended-title">Abstract Expression #1</h4>
+                            <p class="recommended-price">$1,200</p>
+                            <button class="btn-add-recommended" onclick="addRecommendedToCart(1, 'Abstract Expression #1', 1200)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="recommended-item">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Contemporary Vision #2" class="recommended-image">
+                        <div class="recommended-info">
+                            <h4 class="recommended-title">Contemporary Vision #2</h4>
+                            <p class="recommended-price">$980</p>
+                            <button class="btn-add-recommended" onclick="addRecommendedToCart(2, 'Contemporary Vision #2', 980)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="recommended-item">
+                        <img src="assets/images/studio & blogs/Art3.JPG" alt="Modern Interpretation #3" class="recommended-image">
+                        <div class="recommended-info">
+                            <h4 class="recommended-title">Modern Interpretation #3</h4>
+                            <p class="recommended-price">$1,450</p>
+                            <button class="btn-add-recommended" onclick="addRecommendedToCart(3, 'Modern Interpretation #3', 1450)">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">SNOZ STORE</h3>
+                    <p class="footer-text">Contemporary art online</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="index-simple.html#shop" class="footer-link">Original Art</a></li>
+                        <li><a href="#" class="footer-link">Prints</a></li>
+                        <li><a href="new-arrivals.html" class="footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="index-simple.html#about" class="footer-link">About</a></li>
+                        <li><a href="index-simple.html#blog" class="footer-link">Studio</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SNOZ STORE. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/simple-shop.js"></script>
+    <script src="js/cart-simple.js"></script>
+</body>
+</html>

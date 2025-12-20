@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Demo - SNOZ Art Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .demo-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .demo-item {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .demo-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00c851;
+        }
+        .demo-cart {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .paystack-info {
+            background: linear-gradient(135deg, #00c851, #1b5e20);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        .test-credentials {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ" style="height: 50px;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+                <li><a href="payment-demo.html" class="active">Payment Demo</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="demo-container">
+        <h1>🎨 Paystack Payment Integration Demo</h1>
+        <p>Test the complete payment flow with Paystack integration</p>
+
+        <div class="paystack-info">
+            <h3>💳 Payment Features Integrated:</h3>
+            <ul>
+                <li>✅ Secure Paystack payment processing</li>
+                <li>✅ Customer information collection</li>
+                <li>✅ Order management system</li>
+                <li>✅ Payment verification</li>
+                <li>✅ Success/failure handling</li>
+                <li>✅ Multi-currency support (USD, NGN, GHS, etc.)</li>
+                <li>✅ Mobile-responsive checkout</li>
+            </ul>
+        </div>
+
+        <div class="test-credentials">
+            <h4>🧪 Test Payment Credentials:</h4>
+            <p><strong>Test Card Number:</strong> 4084084084084081</p>
+            <p><strong>Expiry:</strong> Any future date</p>
+            <p><strong>CVV:</strong> Any 3 digits</p>
+            <p><strong>PIN:</strong> 1234</p>
+            <p><em>Note: No real money will be charged during testing</em></p>
+        </div>
+
+        <h3>Sample Artworks for Testing:</h3>
+
+        <div class="demo-item">
+            <img src="assets/images/studio & blogs/Art1.jpg" alt="Test Art 1">
+            <div class="item-details">
+                <h4>Digital Expression #1</h4>
+                <p>Contemporary mixed media piece - Perfect for testing payments</p>
+                <div class="price">$299</div>
+            </div>
+            <button class="btn" onclick="addDemoItem(201, 'Digital Expression #1', 299, 'assets/images/studio & blogs/Art1.jpg')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="demo-item">
+            <img src="assets/images/studio & blogs/Art2.JPG" alt="Test Art 2">
+            <div class="item-details">
+                <h4>Urban Flow #2</h4>
+                <p>Vibrant contemporary artwork - Test different price point</p>
+                <div class="price">$499</div>
+            </div>
+            <button class="btn" onclick="addDemoItem(202, 'Urban Flow #2', 499, 'assets/images/studio & blogs/Art2.JPG')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="demo-item">
+            <img src="assets/images/studio & blogs/Art4.JPG" alt="Test Print">
+            <div class="item-details">
+                <h4>Limited Edition Print</h4>
+                <p>Affordable option for testing payment flow</p>
+                <div class="price">$149</div>
+            </div>
+            <button class="btn" onclick="addDemoItem(203, 'Limited Edition Print', 149, 'assets/images/studio & blogs/Art4.JPG')">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="demo-cart">
+            <h3>🛒 Your Test Cart</h3>
+            <div id="demoCartItems">
+                <p>Cart is empty - Add items above to test payment flow</p>
+            </div>
+            <div id="demoCartTotal" style="margin-top: 1rem;"></div>
+            <button id="testCheckoutBtn" class="btn checkout-btn" style="display: none; margin-top: 1rem;">
+                🧪 Test Paystack Checkout
+            </button>
+        </div>
+
+        <div class="paystack-info">
+            <h3>🔧 Integration Details:</h3>
+            <p><strong>Payment Gateway:</strong> Paystack</p>
+            <p><strong>Features:</strong> Cards, Bank Transfer, USSD, Mobile Money</p>
+            <p><strong>Security:</strong> PCI DSS Compliant, SSL Encrypted</p>
+            <p><strong>Currencies:</strong> USD, NGN, GHS, ZAR, KES</p>
+            <p><strong>Test Mode:</strong> Active (no real charges)</p>
+        </div>
+
+        <h3>📋 Testing Steps:</h3>
+        <ol>
+            <li>Add one or more artworks to cart above</li>
+            <li>Click "Test Paystack Checkout" button</li>
+            <li>Fill in customer information (use any valid email)</li>
+            <li>Click "Pay with Paystack"</li>
+            <li>Use test card credentials provided above</li>
+            <li>Complete the payment flow</li>
+            <li>See success confirmation</li>
+        </ol>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="new-arrivals.html" class="btn">Try Live Shopping Experience</a>
+            <a href="PAYSTACK-SETUP.md" class="btn btn-outline" target="_blank">Setup Documentation</a>
+        </p>
+    </div>
+
+    <!-- Cart Modal (will be populated by JavaScript) -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <h3>Demo Cart</h3>
+            <div id="cartItems"></div>
+            <div id="cartTotal"></div>
+            <button class="btn btn-outline" onclick="toggleCart()">Close</button>
+        </div>
+    </div>
+
+    <script src="js/paystack-integration.js"></script>
+    <script>
+        // Demo-specific functions
+        let demoCart = [];
+
+        function addDemoItem(id, name, price, image) {
+            // Add to both demo display and actual cart system
+            if (window.artCart) {
+                window.artCart.addToCart({id, name, price, image});
+            }
+            
+            // Update demo display
+            updateDemoDisplay();
+        }
+
+        function updateDemoDisplay() {
+            if (window.artCart) {
+                const cart = window.artCart.cart;
+                const cartItems = document.getElementById('demoCartItems');
+                const cartTotal = document.getElementById('demoCartTotal');
+                const checkoutBtn = document.getElementById('testCheckoutBtn');
+
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<p>Cart is empty - Add items above to test payment flow</p>';
+                    cartTotal.innerHTML = '';
+                    checkoutBtn.style.display = 'none';
+                } else {
+                    cartItems.innerHTML = cart.map(item => `
+                        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                            <span>${item.name}</span>
+                            <span>$${item.price}</span>
+                        </div>
+                    `).join('');
+                    
+                    const total = cart.reduce((sum, item) => sum + item.price, 0);
+                    cartTotal.innerHTML = `<strong>Total: $${total}</strong>`;
+                    checkoutBtn.style.display = 'block';
+                }
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Initialize demo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Override the checkout button click
+            document.getElementById('testCheckoutBtn').addEventListener('click', function() {
+                if (window.artCart && window.artCart.cart.length > 0) {
+                    window.artCart.startCheckoutProcess();
+                }
+            });
+
+            // Update demo display when cart changes
+            const observer = new MutationObserver(updateDemoDisplay);
+            observer.observe(document.body, { childList: true, subtree: true });
+            
+            // Initial update
+            setTimeout(updateDemoDisplay, 500);
+        });
+    </script>
+</body>
+</html>

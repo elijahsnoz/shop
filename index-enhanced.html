@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SNOZ Contemporary Art - Original paintings, limited edition prints, and exclusive artwork by renowned contemporary artist Elijah Snoz">
+    <meta name="keywords" content="contemporary art, original paintings, art gallery, modern art, abstract art, mixed media">
+    <meta name="author" content="Elijah Snoz">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="SNOZ - Contemporary Artist | Original Art & Prints">
+    <meta property="og:description" content="Creating bold, original artworks that challenge perceptions and inspire new perspectives">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://snoz.store">
+    <meta property="og:image" content="assets/images/snozlogo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/snozlogo.png">
+    
+    <title>SNOZ - Contemporary Artist | Original Art & Prints | snoz.store</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/enhanced-components.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <nav class="main-nav container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ Contemporary Art">
+                <span class="sr-only">SNOZ Contemporary Art</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="#home" class="active" role="menuitem">Home</a></li>
+                <li role="none"><a href="#shop" role="menuitem">Shop</a></li>
+                <li role="none"><a href="new-arrivals.html" class="special-link" role="menuitem">✨ New Arrivals</a></li>
+                <li role="none"><a href="dollar-offer.html" class="special-link" role="menuitem">🎉 $1 Offer</a></li>
+                <li role="none"><a href="cart.html" role="menuitem">🛒 Cart</a></li>
+                <li role="none"><a href="auctions.html" role="menuitem">Auctions</a></li>
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+                <li role="none"><a href="#blog" role="menuitem">Blog</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+                <li id="currency-selector-container" role="none">
+                    <!-- Currency selector will be dynamically inserted here -->
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title animate-fadeInUp">ELIJAH SNOZ</h1>
+                <h2 class="hero-subtitle animate-fadeInUp">Contemporary Visual Artist</h2>
+                <p class="hero-description animate-fadeInUp">
+                    Creating bold, original artworks that challenge perceptions and inspire new perspectives. 
+                    Based in the creative heart of the contemporary art scene, Elijah Snoz has been developing 
+                    a unique artistic voice through mixed media, abstract expressionism, and urban contemporary works.
+                </p>
+                <div class="hero-actions animate-fadeInUp">
+                    <a href="#shop" class="btn btn-primary btn-lg">Shop Original Art</a>
+                    <a href="#about" class="btn btn-outline btn-lg">About the Artist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <section class="featured-banner">
+        <div class="container">
+            <div class="banner-grid">
+                <div class="banner-card">
+                    <div class="banner-icon">🎨</div>
+                    <h3>Original Artworks</h3>
+                    <p>Unique pieces created with passion and artistic vision</p>
+                </div>
+                <div class="banner-card">
+                    <div class="banner-icon">🌟</div>
+                    <h3>Limited Editions</h3>
+                    <p>Exclusive prints and signed collections</p>
+                </div>
+                <div class="banner-card">
+                    <div class="banner-icon">🚀</div>
+                    <h3>New Arrivals</h3>
+                    <p>Fresh pieces from the studio, available now</p>
+                </div>
+                <div class="banner-card">
+                    <div class="banner-icon">💎</div>
+                    <h3>Investment Art</h3>
+                    <p>Museum-quality pieces with provenance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Art Collection</h2>
+                <p class="section-subtitle">
+                    Original paintings, limited edition prints, and exclusive artwork. 
+                    Each piece tells a unique story and brings artistic vision to life.
+                </p>
+            </div>
+            
+            <!-- Collection Status -->
+            <div class="collection-status">
+                <div class="status-card">
+                    <div class="status-content">
+                        <h3>🎉 Current Collection Update</h3>
+                        <p>Our current collection has seen incredible response! While many pieces have found new homes, fresh artwork is continuously arriving from the studio.</p>
+                        <div class="status-actions">
+                            <a href="new-arrivals.html" class="btn btn-accent">View Latest Arrivals</a>
+                            <button onclick="showWaitlistModal()" class="btn btn-outline">Join VIP List</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shop-grid grid grid-responsive">
+                <!-- Product Card 1 -->
+                <article class="card product-card" data-id="1">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Abstract Expression #1 - Mixed media artwork with bold brushstrokes and dynamic color interplay">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Abstract Expression #1</h3>
+                        <p class="card-description">
+                            Original mixed media piece exploring form and color relationships. 
+                            This powerful composition features bold brushstrokes and dynamic color interplay.
+                        </p>
+                        <div class="card-price" data-price="1200">$1,200</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('abstract')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Product Card 2 -->
+                <article class="card product-card" data-id="2">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Contemporary Vision #2 - Bold contemporary piece with urban expression">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Contemporary Vision #2</h3>
+                        <p class="card-description">
+                            Bold strokes and vibrant colors define this striking contemporary piece. 
+                            A testament to modern urban expression and emotional depth.
+                        </p>
+                        <div class="card-price" data-price="980">$980</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('contemporary')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Product Card 3 -->
+                <article class="card product-card" data-id="3">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art3.JPG" alt="Modern Interpretation #3 - Unique perspective blending traditional and contemporary techniques">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Modern Interpretation #3</h3>
+                        <p class="card-description">
+                            A unique perspective on modern artistic expression, blending traditional 
+                            techniques with contemporary themes and urban aesthetics.
+                        </p>
+                        <div class="card-price" data-price="1450">$1,450</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('modern')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Product Card 4 -->
+                <article class="card product-card" data-id="4">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art4.JPG" alt="Creative Flow #4 - Dynamic artwork exploring movement and emotion">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creative Flow #4</h3>
+                        <p class="card-description">
+                            Capturing movement and emotion through dynamic composition. 
+                            This piece represents the artist's exploration of energy and flow.
+                        </p>
+                        <div class="card-price" data-price="1100">$1,100</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('flow')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Product Card 5 -->
+                <article class="card product-card" data-id="5">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art5.png" alt="Ethereal Moments #5 - Capturing fleeting moments through artistic expression">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Ethereal Moments #5</h3>
+                        <p class="card-description">
+                            An exploration of fleeting moments and ethereal beauty. 
+                            This piece invites contemplation and emotional connection.
+                        </p>
+                        <div class="card-price" data-price="890">$890</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('ethereal')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Product Card 6 -->
+                <article class="card product-card" data-id="6">
+                    <div class="product-badge badge-sold">Sold</div>
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/Art6.JPG" alt="Urban Symphony #6 - Contemporary urban-inspired artistic expression">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Urban Symphony #6</h3>
+                        <p class="card-description">
+                            A symphony of urban life captured through contemporary artistic vision. 
+                            Bold colors and dynamic forms create a powerful statement.
+                        </p>
+                        <div class="card-price" data-price="1350">$1,350</div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm" disabled>Sold Out</button>
+                            <button class="btn btn-outline btn-sm" onclick="showSimilarArt('urban')">View Similar</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="shop-cta">
+                <h3>Interested in Available Works?</h3>
+                <p>Discover our latest arrivals and upcoming releases</p>
+                <div class="cta-actions">
+                    <a href="new-arrivals.html" class="btn btn-primary btn-lg">Browse New Arrivals</a>
+                    <a href="dollar-offer.html" class="btn btn-accent btn-lg">🔥 Special $1 Offer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-neutral-200">
+        <div class="container">
+            <div class="about-grid grid grid-cols-2">
+                <div class="about-content">
+                    <div class="section-header text-left">
+                        <h2 class="section-title">About the Artist</h2>
+                        <p class="section-subtitle">
+                            Elijah Snoz is a contemporary visual artist known for innovative 
+                            approaches to color, form, and emotional expression.
+                        </p>
+                    </div>
+                    
+                    <div class="about-details">
+                        <p>
+                            With a passion for pushing the boundaries of traditional art forms, 
+                            Elijah creates works that speak to the modern human experience. 
+                            His pieces often explore themes of identity, urban life, and the 
+                            intersection of digital and physical realities.
+                        </p>
+                        
+                        <p>
+                            Each artwork is meticulously crafted using a combination of traditional 
+                            and contemporary techniques, resulting in pieces that are both 
+                            technically masterful and emotionally resonant.
+                        </p>
+                        
+                        <div class="artist-stats">
+                            <div class="stat">
+                                <span class="stat-number">150+</span>
+                                <span class="stat-label">Works Created</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Happy Collectors</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="artist-image-container">
+                        <img src="assets/images/The artist/artist.jpg" alt="Elijah Snoz in his studio" class="artist-image">
+                        <div class="image-overlay">
+                            <p>"Art is the bridge between what is and what could be"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Studio Insights</h2>
+                <p class="section-subtitle">
+                    Behind-the-scenes looks at the creative process, inspiration, and artistic journey
+                </p>
+            </div>
+            
+            <div class="blog-grid grid grid-cols-3">
+                <article class="card blog-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/studio1.jpg" alt="Studio workspace showing creative process">
+                    </div>
+                    <div class="card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">December 2025</span>
+                            <span class="blog-category">Process</span>
+                        </div>
+                        <h3 class="card-title">Creating Bold Expressions</h3>
+                        <p class="card-description">
+                            An intimate look at the creative process behind the latest series 
+                            of abstract works and the inspiration that drives artistic vision.
+                        </p>
+                        <a href="#" class="btn btn-ghost btn-sm">Read More</a>
+                    </div>
+                </article>
+                
+                <article class="card blog-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/studio2.jpg" alt="Color palette and artistic tools in the studio">
+                    </div>
+                    <div class="card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">November 2025</span>
+                            <span class="blog-category">Technique</span>
+                        </div>
+                        <h3 class="card-title">Color Theory in Practice</h3>
+                        <p class="card-description">
+                            Exploring how color relationships create emotional depth and 
+                            visual impact in contemporary artistic expression.
+                        </p>
+                        <a href="#" class="btn btn-ghost btn-sm">Read More</a>
+                    </div>
+                </article>
+                
+                <article class="card blog-card">
+                    <div class="card-image">
+                        <img src="assets/images/studio & blogs/studio3.jpg" alt="Finished artwork displayed in natural lighting">
+                    </div>
+                    <div class="card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 2025</span>
+                            <span class="blog-category">Inspiration</span>
+                        </div>
+                        <h3 class="card-title">Urban Influences</h3>
+                        <p class="card-description">
+                            How city life, architecture, and human connections influence 
+                            the themes and energy found in contemporary urban art.
+                        </p>
+                        <a href="#" class="btn btn-ghost btn-sm">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-neutral-200">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">
+                    Questions about artwork, commissions, or collaborations? We'd love to hear from you.
+                </p>
+            </div>
+            
+            <div class="contact-grid grid grid-cols-2">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Email</span>
+                            <a href="mailto:hello@snoz.store" class="contact-value">hello@snoz.store</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Instagram</span>
+                            <a href="https://instagram.com/snoz.store" class="contact-value">@snoz.store</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Website</span>
+                            <span class="contact-value">snoz.store</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🎨</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Commissions</span>
+                            <span class="contact-value">Available by inquiry</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <form class="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="artwork">Artwork Inquiry</option>
+                                <option value="commission">Commission Request</option>
+                                <option value="collaboration">Collaboration</option>
+                                <option value="general">General Question</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/images/snozlogo.png" alt="SNOZ" class="footer-logo">
+                    <p>Contemporary visual art that challenges perceptions and inspires new perspectives.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="new-arrivals.html">New Arrivals</a></li>
+                            <li><a href="#shop">Original Art</a></li>
+                            <li><a href="dollar-offer.html">Special Offers</a></li>
+                            <li><a href="cart.html">Cart</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Artist</h4>
+                        <ul>
+                            <li><a href="#about">About Elijah</a></li>
+                            <li><a href="#blog">Studio Blog</a></li>
+                            <li><a href="auctions.html">Auctions</a></li>
+                            <li><a href="#contact">Commission Work</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#contact">Contact Us</a></li>
+                            <li><a href="international-payment.html">Payment Help</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#shipping">Shipping Info</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SNOZ Contemporary Art. All rights reserved.</p>
+                <div class="footer-payment">
+                    <span>Secure payments via Paystack</span>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' fill='%23007bff'%3E%3Ctext y='18' font-size='14' font-family='Arial'%3E💳%3C/text%3E%3C/svg%3E" alt="Secure payments">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals and Overlays -->
+    <!-- Waitlist Modal -->
+    <div id="waitlistModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join VIP Waitlist</h3>
+                <button class="modal-close" onclick="closeWaitlistModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Be the first to know about new releases, special offers, and exclusive events.</p>
+                <form class="waitlist-form" onsubmit="submitWaitlist(event)">
+                    <div class="form-group">
+                        <label for="waitlistEmail">Email Address</label>
+                        <input type="email" id="waitlistEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="artInterests">Art Interests</label>
+                        <select id="artInterests" name="interests">
+                            <option value="all">All Artwork</option>
+                            <option value="abstract">Abstract Art</option>
+                            <option value="contemporary">Contemporary Pieces</option>
+                            <option value="mixed-media">Mixed Media</option>
+                            <option value="investment">Investment Pieces</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Join Waitlist</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Enhanced Mobile Navigation
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            navMenu.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // Scroll Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('siteHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Waitlist Modal Functions
+        function showWaitlistModal() {
+            document.getElementById('waitlistModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWaitlistModal() {
+            document.getElementById('waitlistModal').style.display = 'none';
+            document.body.style.overflow = 'visible';
+        }
+
+        function submitWaitlist(event) {
+            event.preventDefault();
+            // Handle waitlist submission
+            alert('Thank you for joining our VIP waitlist! You\'ll be notified about new releases.');
+            closeWaitlistModal();
+        }
+
+        // Contact Form
+        function submitContactForm(event) {
+            event.preventDefault();
+            // Handle contact form submission
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            event.target.reset();
+        }
+
+        // Similar Art Function
+        function showSimilarArt(category) {
+            alert(`Showing similar ${category} artwork...`);
+            // Implement similar art functionality
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navMenu = document.getElementById('navMenu');
+                const toggle = document.querySelector('.mobile-menu-toggle');
+                navMenu.classList.remove('active');
+                toggle.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const nav = document.querySelector('.main-nav');
+            
+            if (!nav.contains(e.target) && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                toggle.classList.remove('active');
+            }
+        });
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.card, .banner-card, .stat').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+    
+    <!-- ON Light Animation - Core Inspiration -->
+    <script src="js/on-light-animation.js"></script>
+    
+    <!-- Currency Converter -->
+    <script src="js/currency-converter.js"></script>
+    
+    <!-- Search Functionality -->
+    <script src="js/search-functionality.js"></script>
+    
+    <!-- Wishlist Functionality -->
+    <script src="js/wishlist.js"></script>
+</body>
+</html>

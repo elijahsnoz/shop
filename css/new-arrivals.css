@@ -1,0 +1,436 @@
+/* New Arrivals Page - Professional Enhancements */
+
+.new-arrivals-hero {
+    background: linear-gradient(135deg, #1b5e20 0%, #00c851 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.new-arrivals-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.new-arrivals-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.arrival-badge {
+    display: inline-block;
+    background: #ff6b35;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.live-mode-badge {
+    display: inline-block;
+    background: #ff4444;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+    animation: flash 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes buttonPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+}
+
+.urgency-timer {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.countdown {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+/* Enhanced Product Cards */
+.product-card.featured {
+    border: 3px solid #00c851;
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.product-card.special-offer {
+    border: 3px solid #ff6b35;
+    background: linear-gradient(145deg, #fff3e0 0%, #ffffff 100%);
+    position: relative;
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+}
+
+.product-card.accessible {
+    border: 2px solid #2196F3;
+    background: linear-gradient(145deg, #e3f2fd 0%, #ffffff 100%);
+}
+
+.product-card.investment {
+    border: 3px solid #ffd700;
+    background: linear-gradient(145deg, #fff9c4 0%, #ffffff 100%);
+}
+
+/* Badges */
+.limited-badge, .new-badge, .popular-badge, .investment-badge, .special-badge, .free-shipping-badge {
+    position: absolute;
+    top: 10px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.limited-badge {
+    left: 10px;
+    background: #ff4444;
+    color: white;
+    animation: flash 2s infinite;
+}
+
+.special-badge {
+    left: 10px;
+    background: #ff6b35;
+    color: white;
+    animation: bounce 2s infinite;
+}
+
+.free-shipping-badge {
+    right: 10px;
+    top: 50px;
+    background: #00c851;
+    color: white;
+    font-size: 0.7rem;
+}
+
+.new-badge {
+    right: 10px;
+    background: #00c851;
+    color: white;
+}
+
+.popular-badge {
+    left: 10px;
+    background: #ff9800;
+    color: white;
+}
+
+.investment-badge {
+    left: 10px;
+    background: #ffd700;
+    color: #333;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Enhanced Product Content */
+.dimensions {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+.price-container {
+    margin-bottom: 1rem;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.early-bird, .payment-option, .special-price {
+    background: #ff6b35;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+}
+
+.payment-option {
+    background: #2196F3;
+}
+
+.special-price {
+    background: #ff4444;
+    animation: pulse 2s infinite;
+}
+
+.availability.urgent {
+    color: #ff4444;
+    font-weight: bold;
+    animation: urgentBlink 1.5s infinite;
+}
+
+.availability.special {
+    color: #ff6b35;
+    font-weight: bold;
+    animation: specialPulse 2s infinite;
+}
+
+.shipping-info {
+    background: #e8f5e8;
+    color: #2e7d32;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+@keyframes urgentBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes specialPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.social-proof {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.investment-note {
+    font-size: 0.85rem;
+    color: #2e7d32;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* Enhanced CTA Buttons */
+.cta-button {
+    width: 100%;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.cta-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.accessible-cta {
+    background: #2196F3;
+}
+
+.accessible-cta:hover {
+    background: #1976D2;
+}
+
+.special-cta {
+    background: #ff6b35;
+    animation: buttonPulse 3s infinite;
+}
+
+.special-cta:hover {
+    background: #ff5722;
+}
+
+.investment-cta {
+    background: #ffd700;
+    color: #333;
+}
+
+.investment-cta:hover {
+    background: #ffcc02;
+}
+
+.trust-signals {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.trust-signals small {
+    color: #00c851;
+    font-size: 0.75rem;
+}
+
+/* Waitlist Section */
+.waitlist-section {
+    background: #f8f9fa;
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.waitlist-section h3 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.waitlist-form {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.waitlist-form input {
+    padding: 0.8rem 1.2rem;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    min-width: 250px;
+}
+
+.waitlist-form input:focus {
+    outline: none;
+    border-color: #00c851;
+}
+
+.waitlist-benefits {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.waitlist-benefits span {
+    color: #00c851;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Trust Section */
+.trust-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.trust-section h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.trust-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.trust-card:hover {
+    transform: translateY(-5px);
+}
+
+.trust-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.trust-card h4 {
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.trust-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .urgency-timer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .countdown {
+        font-size: 0.9rem;
+    }
+    
+    .waitlist-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .waitlist-form input {
+        min-width: 200px;
+    }
+    
+    .waitlist-benefits {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+}

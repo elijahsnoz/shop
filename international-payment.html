@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Payment - SNOZ Art</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-alternatives {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .payment-method {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        .payment-method:hover {
+            border-color: #007bff;
+            transform: translateY(-2px);
+        }
+        .payment-method h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        .method-recommended {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+        }
+        .method-steps {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .method-steps ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        .contact-info {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .order-summary {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="cart.html">← Back to Cart</a></li>
+                <li><a href="new-arrivals.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="payment-alternatives">
+                <h1>🌍 International Payment Options</h1>
+                <p><strong>We're working on enabling international card payments through Paystack.</strong></p>
+                <p>In the meantime, here are secure alternatives to complete your art purchase:</p>
+
+                <div id="orderSummary" class="order-summary">
+                    <h3>📋 Your Order Summary</h3>
+                    <div id="orderDetails">Loading your cart...</div>
+                </div>
+
+                <div class="payment-method method-recommended">
+                    <h3>💬 WhatsApp Payment (Recommended)</h3>
+                    <p><strong>Fastest and most convenient option</strong></p>
+                    <div class="method-steps">
+                        <ol>
+                            <li>Click the WhatsApp button below</li>
+                            <li>Send us your order details (we'll prefill this)</li>
+                            <li>We'll send you secure payment link via PayPal or Stripe</li>
+                            <li>Complete payment and get instant confirmation</li>
+                        </ol>
+                    </div>
+                    <a href="#" id="whatsappBtn" class="btn" style="background: #25d366; color: white; text-decoration: none; display: inline-block; padding: 1rem 2rem; border-radius: 8px; margin: 1rem 0;">
+                        💬 Contact via WhatsApp
+                    </a>
+                </div>
+
+                <div class="payment-method">
+                    <h3>📧 Email Payment</h3>
+                    <p>Professional and detailed payment processing</p>
+                    <div class="method-steps">
+                        <ol>
+                            <li>Send your order details to our payment team</li>
+                            <li>Receive invoice with multiple payment options</li>
+                            <li>Choose: PayPal, Stripe, or Bank Transfer</li>
+                            <li>Complete payment and receive confirmation</li>
+                        </ol>
+                    </div>
+                    <a href="#" id="emailBtn" class="btn btn-outline" style="text-decoration: none; display: inline-block; padding: 1rem 2rem; border-radius: 8px; margin: 1rem 0;">
+                        📧 Send Email
+                    </a>
+                </div>
+
+                <div class="payment-method">
+                    <h3>🏦 Direct Bank Transfer</h3>
+                    <p>For large purchases or institutional buyers</p>
+                    <div class="method-steps">
+                        <ol>
+                            <li>Request bank transfer details</li>
+                            <li>Receive secure banking information</li>
+                            <li>Complete transfer with order reference</li>
+                            <li>Upload transfer receipt for confirmation</li>
+                        </ol>
+                    </div>
+                    <a href="#" id="bankBtn" class="btn btn-outline" style="text-decoration: none; display: inline-block; padding: 1rem 2rem; border-radius: 8px; margin: 1rem 0;">
+                        🏦 Request Bank Details
+                    </a>
+                </div>
+
+                <div class="contact-info">
+                    <h3>📞 Direct Support</h3>
+                    <p><strong>Speak directly with our payment team</strong></p>
+                    <p>📧 Email: payment@snoz.store</p>
+                    <p>🌐 Website: snoz.store</p>
+                    <p>📱 WhatsApp: +234-XXX-XXXX-XXX</p>
+                    <p>⏰ Available: 9 AM - 9 PM WAT (Monday - Saturday)</p>
+                    <small>We respond within 30 minutes during business hours</small>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0; padding: 1rem; background: #e8f5e8; border-radius: 10px;">
+                    <p><strong>🔒 Security Guarantee:</strong> All payments are processed through secure, verified payment processors. Your financial information is never stored or shared.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderSummary();
+            setupPaymentButtons();
+        });
+
+        function loadOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('snoz-cart')) || [];
+            const orderDetails = document.getElementById('orderDetails');
+            
+            if (cart.length === 0) {
+                orderDetails.innerHTML = '<p>Your cart is empty. <a href="new-arrivals.html">Continue shopping</a></p>';
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const hasSpecialItem = cart.some(item => item.id === 100);
+            const shipping = hasSpecialItem && subtotal <= 50 ? 0 : (subtotal >= 100 ? 0 : 15);
+            const total = subtotal + shipping;
+
+            orderDetails.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    ${cart.map(item => `
+                        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                            <span>${item.name} ${item.id === 100 ? '(🎉 Special $1 Offer)' : ''}</span>
+                            <strong>$${item.price.toFixed(2)}</strong>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="border-top: 2px solid #dee2e6; padding-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Subtotal:</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Shipping:</span>
+                        <span>${shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold;">
+                        <span>Total:</span>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupPaymentButtons() {
+            const cart = JSON.parse(localStorage.getItem('snoz-cart')) || [];
+            const total = cart.reduce((sum, item) => sum + item.price, 0) + (cart.some(item => item.id === 100) && cart.reduce((sum, item) => sum + item.price, 0) <= 50 ? 0 : 15);
+            
+            const orderText = `Hello! I'd like to purchase artwork from SNOZ Art Shop.
+
+Order Details:
+${cart.map(item => `• ${item.name}: $${item.price}`).join('\n')}
+
+Total: $${total.toFixed(2)}
+
+I'm interested in international payment options. Please help me complete this purchase.
+
+Thank you!`;
+
+            // WhatsApp button
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const whatsappUrl = `https://wa.me/2341234567890?text=${encodeURIComponent(orderText)}`;
+            whatsappBtn.href = whatsappUrl;
+
+            // Email button
+            const emailBtn = document.getElementById('emailBtn');
+            const emailSubject = `International Payment Request - Order Total $${total.toFixed(2)}`;
+            const emailBody = orderText.replace(/\n/g, '%0D%0A');
+            emailBtn.href = `mailto:payment@snoz.store?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+            // Bank transfer button
+            const bankBtn = document.getElementById('bankBtn');
+            bankBtn.href = `mailto:payment@snoz.store?subject=${encodeURIComponent('Bank Transfer Request - Order Total $' + total.toFixed(2))}&body=${encodeURIComponent(orderText + '\n\nPlease send bank transfer details.')}`;
+        }
+    </script>
+</body>
+</html>

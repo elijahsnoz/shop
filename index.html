@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=index-simple.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to SNOZ STORE...</title>
+    <!-- Cache Control -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #ffffff;
+            color: #000;
+        }
+        .redirect-message {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="redirect-message">
+        <h1>SNOZ STORE</h1>
+        <p>Redirecting to the new website...</p>
+        <p>If you are not redirected automatically, <a href="index-simple.html">click here</a>.</p>
+    </div>
+    <script>
+        // Force redirect after 1 second
+        setTimeout(function() {
+            window.location.href = 'index-simple.html';
+        }, 1000);
+    </script>
+</body>
+</html>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="assets/images/snozlogo.png" alt="SNOZ">
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="new-arrivals.html" class="new-badge-nav">New Arrivals</a></li>
+                <li><a href="payment-demo.html">💳 Payment Demo</a></li>
+                <li><a href="auctions.html">Auctions</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>ELIJAH SNOZ</h1>
+            <h2>Contemporary Visual Artist</h2>
+            <p>Creating bold, original artworks that challenge perceptions and inspire new perspectives. Based in the creative heart of the contemporary art scene, Elijah Snoz has been developing a unique artistic voice through mixed media, abstract expressionism, and urban contemporary works.</p>
+            <a href="#shop" class="btn">Shop Original Art</a>
+            <a href="#about" class="btn btn-outline">About the Artist</a>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="section">
+        <div class="container">
+            <h2 class="section-title">Art Shop</h2>
+            <p class="section-subtitle">Original paintings, limited edition prints, and exclusive artwork</p>
+            
+            <!-- Sold Out Notice -->
+            <div class="sold-out-notice">
+                <h3>🎉 Current Collection Sold Out!</h3>
+                <p>Due to overwhelming demand, our current collection has been sold out. But don't worry - fresh pieces are arriving soon!</p>
+                <div class="cta-buttons">
+                    <a href="new-arrivals.html" class="btn">View New Arrivals</a>
+                    <button onclick="showWaitlistModal()" class="btn btn-outline">Join Waitlist</button>
+                </div>
+            </div>
+            
+            <div class="shop-grid">.
+                <div class="product-card sold-out" data-id="1">
+                    <img src="assets/images/studio & blogs/Art1.jpg" alt="Abstract Expression #1">
+                    <div class="card-content">
+                        <h3>Abstract Expression #1</h3>
+                        <p>Original mixed media piece exploring form and color relationships. This powerful composition features bold brushstrokes and dynamic color interplay.</p>
+                        <div class="price" data-price="1200">$1,200</div>
+                        <div class="availability sold">Sold</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+                
+                <div class="product-card sold-out" data-id="2">
+                    <img src="assets/images/studio & blogs/Art2.JPG" alt="Contemporary Vision #2">
+                    <div class="card-content">
+                        <h3>Contemporary Vision #2</h3>
+                        <p>Bold strokes and vibrant colors define this striking contemporary piece. A testament to modern urban expression and emotional depth.</p>
+                        <div class="price" data-price="980">$980</div>
+                        <div class="availability sold">Sold</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+                
+                <div class="product-card sold-out" data-id="3">
+                    <img src="assets/images/studio & blogs/Art3.JPG" alt="Modern Interpretation #3">
+                    <div class="card-content">
+                        <h3>Modern Interpretation #3</h3>
+                        <p>A unique perspective on modern artistic expression, blending traditional techniques with contemporary themes and urban aesthetics.</p>
+                        <div class="price" data-price="1450">$1,450</div>
+                        <div class="availability sold">Sold</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+                
+                <div class="product-card sold-out" data-id="4">
+                    <img src="assets/images/studio & blogs/Art4.JPG" alt="Creative Flow #4">
+                    <div class="card-content">
+                        <h3>Creative Flow #4</h3>
+                        <p>Dynamic composition with emotional depth. This piece represents the artist's exploration of movement, energy, and human emotion.</p>
+                        <div class="price" data-price="1100">$1,100</div>
+                        <div class="availability sold">Sold</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+                
+                <div class="product-card sold-out" data-id="5">
+                    <img src="assets/images/studio & blogs/Art5.png" alt="Artistic Statement #5">
+                    <div class="card-content">
+                        <h3>Artistic Statement #5</h3>
+                        <p>Powerful visual narrative in contemporary style. A bold statement piece that commands attention and sparks conversation.</p>
+                        <div class="price" data-price="1650">$1,650</div>
+                        <div class="availability sold">Sold</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+                
+                <div class="product-card sold-out" data-id="6">
+                    <img src="assets/images/The artist/Snoz_May2018_012.jpg" alt="Limited Print #1">
+                    <div class="card-content">
+                        <h3>Limited Edition Print #1</h3>
+                        <p>High-quality giclee print on museum-grade paper. Limited edition of 50 prints, signed and numbered by the artist.</p>
+                        <div class="price" data-price="150">$150</div>
+                        <div class="availability sold">Sold Out</div>
+                        <button class="btn btn-small" disabled>Sold Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Auctions Preview Section -->
+    <section id="auctions-preview" class="section" style="background: var(--snoz-light, #f8f9fa);">
+        <div class="container">
+            <h2 class="section-title">Live Art Auctions</h2>
+            <p class="section-subtitle">Bid on exclusive contemporary artworks - Limited time opportunities</p>
+            
+            <div class="auctions-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="auction-preview-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); border: 2px solid #ff5722;">
+                    <div style="position: relative;">
+                        <img src="assets/images/studio & blogs/Art1.jpg" alt="Abstract Rebellion #7" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; background: #ff5722; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">LIVE AUCTION</div>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: #333;">Abstract Rebellion #7</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Mixed media masterpiece exploring urban contemporary themes</p>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="color: #1b5e20;">Current Bid:</span>
+                                <span style="font-weight: 700; color: #00c851; font-size: 1.2rem;">$1,250</span>
+                            </div>
+                            <div style="font-size: 0.85rem; color: #666;">Starting price: $800</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #00c851, #1b5e20); color: white; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1rem;">
+                            <div style="font-size: 0.8rem; margin-bottom: 0.5rem; opacity: 0.9;">Auction ends in:</div>
+                            <div style="font-weight: 600; font-family: 'Courier New', monospace;">6d 14h 32m 15s</div>
+                        </div>
+                        <a href="auctions.html" style="display: block; text-align: center; background: #00c851; color: white; padding: 0.75rem; text-decoration: none; border-radius: 6px; font-weight: 600; transition: all 0.3s ease;">View Auction</a>
+                    </div>
+                </div>
+                
+                <div class="auction-preview-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); border: 2px solid #2196f3;">
+                    <div style="position: relative;">
+                        <img src="assets/images/studio & blogs/Art2.JPG" alt="Urban Dreams Collection" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="position: absolute; top: 1rem; right: 1rem; background: #2196f3; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">STARTING SOON</div>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: #333;">Urban Dreams Collection - Piece #3</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Contemporary exploration of modern city life and urban aesthetics</p>
+                        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="color: #1b5e20;">Starting Bid:</span>
+                                <span style="font-weight: 700; color: #00c851; font-size: 1.2rem;">$600</span>
+                            </div>
+                            <div style="font-size: 0.85rem; color: #666;">Reserve: Not disclosed</div>
+                        </div>
+                        <div style="background: #2196f3; color: white; padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1rem;">
+                            <div style="font-size: 0.8rem; margin-bottom: 0.5rem; opacity: 0.9;">Auction starts in:</div>
+                            <div style="font-weight: 600; font-family: 'Courier New', monospace;">1d 12h 28m 42s</div>
+                        </div>
+                        <a href="auctions.html" style="display: block; text-align: center; background: #2196f3; color: white; padding: 0.75rem; text-decoration: none; border-radius: 6px; font-weight: 600; transition: all 0.3s ease;">Set Alert</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="auctions.html" class="btn btn-outline" style="margin-right: 1rem;">View All Auctions</a>
+                <a href="#contact" class="btn">Get Auction Alerts</a>
+            </div>
+            
+            <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 1rem; margin-top: 2rem; text-align: center;">
+                <p style="margin: 0; color: #856404; font-weight: 500;">
+                    <strong>New to Art Auctions?</strong> Learn about our bidding process and terms. 
+                    <a href="auctions.html#terms" style="color: #00c851; text-decoration: underline;">Read Auction Guide →</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Elijah Snoz</h2>
+                    <p><strong>Elijah Snoz</strong> is a contemporary visual artist whose work explores the intersection of urban culture, abstract expressionism, and modern human experience. Born and raised in an environment rich with cultural diversity, Snoz developed a passion for art at an early age, finding inspiration in the vibrant street art scene and contemporary gallery spaces.</p>
+                    
+                    <p>His artistic journey began during his formative years, when he discovered the power of visual expression as a means of communication beyond words. Drawing influences from both classical masters and contemporary street artists, Snoz has developed a unique style that bridges traditional fine art techniques with modern urban aesthetics.</p>
+                    
+                    <p>Snoz's work is characterized by bold color palettes, dynamic compositions, and a fearless approach to mixed media experimentation. His paintings often feature layers of meaning, inviting viewers to discover new details and interpretations with each viewing. The artist describes his creative process as "emotional archaeology" - digging deep into personal and collective experiences to uncover universal truths.</p>
+                    
+                    <a href="#blog" class="btn">Read Studio Stories</a>
+                </div>
+                <div class="about-image">
+                    <img src="assets/images/The artist/IMG_6281 3.jpg" alt="Elijah Snoz in his studio">
+                </div>
+            </div>
+            
+            <div class="artist-stats">
+                <div class="stat-card">
+                    <h3>8+</h3>
+                    <p>Years Creating</p>
+                </div>
+                <div class="stat-card">
+                    <h3>150+</h3>
+                    <p>Artworks Created</p>
+                </div>
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Solo Exhibitions</p>
+                </div>
+                <div class="stat-card">
+                    <h3>25+</h3>
+                    <p>Private Collections</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2 class="section-title">Studio Stories & Process</h2>
+            <p class="section-subtitle">Behind the scenes look at the creative journey</p>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0480.jpg" alt="Studio setup">
+                    <div class="card-content">
+                        <div class="blog-date">December 2025</div>
+                        <h3>Setting Up the Perfect Creative Space</h3>
+                        <p>The journey of creating the ideal studio environment where inspiration flows freely. Natural light, organized chaos, and the tools that matter most.</p>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0481.jpg" alt="Paint mixing process">
+                    <div class="card-content">
+                        <div class="blog-date">November 2025</div>
+                        <h3>The Alchemy of Color Mixing</h3>
+                        <p>Exploring the science and intuition behind creating the perfect color palette. Each hue tells a story, each blend reveals new possibilities.</p>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0482.jpg" alt="Work in progress">
+                    <div class="card-content">
+                        <div class="blog-date">November 2025</div>
+                        <h3>Layer by Layer: Building Depth</h3>
+                        <p>The meditative process of building up layers in mixed media work. How each application of paint, texture, and mark contributes to the final narrative.</p>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0483.jpg" alt="Detail work">
+                    <div class="card-content">
+                        <div class="blog-date">October 2025</div>
+                        <h3>Finding Balance in Chaos</h3>
+                        <p>The delicate dance between controlled technique and spontaneous expression. Where planning meets intuition in the creative process.</p>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0485.jpg" alt="Texture experiments">
+                    <div class="card-content">
+                        <div class="blog-date">October 2025</div>
+                        <h3>Texture as Language</h3>
+                        <p>Experimenting with unconventional materials and techniques to create tactile experiences that speak beyond visual perception.</p>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="assets/images/studio & blogs/IMG_0490.jpg" alt="Finished piece">
+                    <div class="card-content">
+                        <div class="blog-date">September 2025</div>
+                        <h3>The Moment of Completion</h3>
+                        <p>Recognizing when a piece is finished - the intuitive understanding that comes from deep connection with the work and trusting the creative process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's discuss your next art acquisition or commission</p>
+            
+            <div class="contact-info">
+                <h3>Ready to Connect?</h3>
+                <p>Whether you're interested in purchasing existing work, commissioning a custom piece, or collaborating on a project, I'd love to hear from you.</p>
+                <p><strong>Email:</strong> info@snoz.store</p>
+                <p><strong>Instagram:</strong> @elijahsnoz</p>
+                <p><strong>Website:</strong> snoz.store</p>
+                <p><strong>Studio Visits:</strong> By appointment only</p>
+                <p><strong>Commissions:</strong> Currently accepting new projects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <h3>Total: $<span id="totalAmount">0</span></h3>
+                <button class="btn">Proceed to Checkout</button>
+                <button class="btn btn-outline" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Elijah Snoz. All rights reserved. Original artworks and content.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Shopping Cart Functionality
+        let cart = JSON.parse(localStorage.getItem('snozCart')) || [];
+        
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            cartCount.textContent = cart.length;
+            
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const totalAmount = document.getElementById('totalAmount');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p></div>';
+                cartTotal.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Original artwork by Elijah Snoz</p>
+                        </div>
+                        <div class="cart-item-price">$${item.price}</div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                totalAmount.textContent = total.toLocaleString();
+                cartTotal.style.display = 'block';
+            }
+            
+            localStorage.setItem('snozCart', JSON.stringify(cart));
+        }
+        
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            if (!existingItem) {
+                cart.push({ id, name, price, image });
+                updateCartDisplay();
+                
+                // Visual feedback
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = 'Added!';
+                button.style.background = '#00c851';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                }, 1500);
+            }
+        }
+        
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+        
+        function clearCart() {
+            cart = [];
+            updateCartDisplay();
+        }
+        
+        function toggleCart() {
+            const overlay = document.getElementById('cartOverlay');
+            overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        // Close cart when clicking outside
+        document.getElementById('cartOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+        
+        // Waitlist modal functionality
+        function showWaitlistModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h3>Join the Collector's Waitlist</h3>
+                    <p>Be the first to know when new pieces become available</p>
+                    <form onsubmit="submitWaitlist(event)">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <div class="benefits">
+                            <div class="benefit">✓ First access to new releases</div>
+                            <div class="benefit">✓ Exclusive collector previews</div>
+                            <div class="benefit">✓ Studio visit invitations</div>
+                        </div>
+                        <button type="submit" class="btn">Join Waitlist</button>
+                    </form>
+                    <button class="btn btn-outline" onclick="this.closest('.modal').remove()">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Close when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+        
+        function submitWaitlist(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert(`Thank you! ${email} has been added to our exclusive waitlist. You'll be notified first when new pieces arrive.`);
+                e.target.closest('.modal').remove();
+            }, 1000);
+        }
+        
+        // Initialize cart display
+        updateCartDisplay();
+        
+        // Load Paystack integration
+        const paystackScript = document.createElement('script');
+        paystackScript.src = 'js/paystack-integration.js';
+        document.head.appendChild(paystackScript);
+        
+        // Smooth scrolling navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active nav link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Initialize cart display
+        updateCartDisplay();
+        
+        // Mobile Menu Toggle Functions
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            navMenu.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navMenu = document.getElementById('navMenu');
+                const toggle = document.querySelector('.mobile-menu-toggle');
+                navMenu.classList.remove('active');
+                toggle.classList.remove('active');
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const nav = document.querySelector('nav');
+            
+            if (!nav.contains(e.target)) {
+                navMenu.classList.remove('active');
+                toggle.classList.remove('active');
+            }
+        });
+    </script>
+    
+    <!-- ON Light Animation - Core Inspiration -->
+    <script src="js/on-light-animation.js"></script>
+    
+    <!-- Currency Converter -->
+    <script src="js/currency-converter.js"></script>
+    
+    <!-- Search Functionality -->
+    <script src="js/search-functionality.js"></script>
+    
+    <!-- Wishlist Functionality -->
+    <script src="js/wishlist.js"></script>
+</body>
+</html>
