@@ -1,4 +1,92 @@
-# SNOZ Artist Shopify Theme
+# SNOZ Contemporary Art Store
+
+🎨 **Professional Online Art Gallery | snoz.store**
+
+Welcome to SNOZ, the contemporary art online store featuring original artworks and limited edition prints by artist Elijah Snoz.
+
+## 🌟 Features
+
+- **Clean Off-White Inspired Design** - Minimalist aesthetic focused on showcasing artwork
+- **Mobile-Responsive** - Perfect experience across all devices
+- **E-commerce Ready** - Shopping cart, auctions, and commission inquiries
+- **SEO Optimized** - Built for search engine visibility
+- **Professional Contact System** - Multiple ways for customers to reach out
+
+## 📱 Website Sections
+
+### 🏠 **Homepage** (`index-simple.html`)
+- Featured artwork showcase
+- Artist introduction
+- Studio moments gallery
+- Clean navigation
+
+### 🛍️ **Shopping Experience**
+- **Cart Page** - Simple checkout process
+- **New Arrivals** - Latest artwork releases
+- **Auctions** - Live bidding platform
+
+### 📞 **Information Pages**
+- **About** - Artist biography and philosophy
+- **Contact** - Multiple contact methods and inquiry forms
+- **Policies** - Shipping, returns, privacy, and terms
+
+## 🎯 Brand Information
+
+**Artist**: Elijah Snoz  
+**Website**: [snoz.store](https://snoz.store)  
+**Email**: elijahsnoz@gmail.com | elijah@snoz.store  
+**Phone**: +234 706 803 6606  
+
+## 🚀 Technology Stack
+
+- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Design**: Off-White inspired minimalism
+- **Typography**: Helvetica Neue
+- **Icons**: Custom SVG icons
+- **Responsive**: Mobile-first approach
+
+## 🎨 Design System
+
+- **Colors**: Black (#000), White (#fff), Gray (#666)
+- **Typography**: Helvetica Neue throughout
+- **Layout**: Clean grid system with ample white space
+- **Logo**: Custom snozlogo.png integration
+
+## 📦 File Structure
+
+```
+/
+├── index-simple.html          # Homepage
+├── about-simple.html          # Artist biography
+├── contact-simple.html        # Contact & inquiries
+├── cart-simple.html           # Shopping cart
+├── new-arrivals-simple.html   # Latest artwork
+├── auctions-simple.html       # Auction platform
+├── policies-simple.html       # Legal policies
+├── css/                       # Stylesheets
+├── js/                        # JavaScript files
+├── assets/images/             # All images including logo
+└── documentation/             # Setup guides
+```
+
+## 🌐 Live Website
+
+Visit the live website at: **[snoz.store](https://snoz.store)**
+
+## 📧 Contact
+
+For inquiries about the website or artwork:
+- **Email**: elijahsnoz@gmail.com
+- **Email**: elijah@snoz.store
+- **Phone**: +234 706 803 6606
+
+## 🎨 About the Artist
+
+Elijah Snoz is a contemporary visual artist creating bold, original artworks that challenge perceptions and inspire new perspectives. His work explores the intersection of modern life and artistic expression through vibrant colors, dynamic compositions, and thought-provoking themes.
+
+---
+
+**© 2024 SNOZ | snoz.store | All rights reserved.**
 
 A professional, modern Shopify theme designed specifically for visual artists and creative professionals. Features Instagram-style galleries, green/white/black artistic color scheme, and e-commerce functionality.
 
