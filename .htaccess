@@ -1,3 +1,15 @@
+# Domain and URL Configuration
+DirectoryIndex index.html index.php
+
+# Redirect www to non-www
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.snoz\.store [NC]
+RewriteRule ^(.*)$ https://snoz.store/$1 [R=301,L]
+
+# Redirect any index-simple.html requests to root
+RewriteCond %{THE_REQUEST} /index-simple\.html[\s?] [NC]
+RewriteRule ^index-simple\.html$ https://snoz.store/ [R=301,L]
+
 # Prevent Caching for Development
 <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate"
